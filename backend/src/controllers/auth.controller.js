@@ -1,6 +1,6 @@
 // src/controllers/auth.controller.js
 // ============================================================
-// Controller xử lý Đăng ký & Đăng nhập người dùng.
+// Controller xử lý Đăng nhập/Đăng ký người dùng qua Email & SĐT
 //
 // Routes:
 //   POST /api/auth/register → register
@@ -9,7 +9,7 @@
 // ============================================================
 
 const { query } = require('../config/database');
-const { hashPassword, comparePassword, signToken } = require('../services/auth.service');
+const { signToken } = require('../services/auth.service');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
 
 // ============================================================
@@ -23,14 +23,13 @@ const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 // ============================================================
 const register = async (req, res, next) => {
   try {
-    const { full_name, email, password, phone } = req.body;
+    const { full_name, email, phone } = req.body;
 
     // --- Validate input ---
     const errors = [];
     if (!full_name || full_name.trim().length < 2) errors.push('Họ tên tối thiểu 2 ký tự');
     if (!email || !isValidEmail(email))             errors.push('Email không hợp lệ');
-    if (!password || password.length < 8)           errors.push('Mật khẩu tối thiểu 8 ký tự');
-    if (phone && !/^(0|\+84)[0-9]{8,9}$/.test(phone)) errors.push('Số điện thoại không hợp lệ');
+    if (!phone || !/^(0|\+84)[0-9]{8,9}$/.test(phone)) errors.push('Số điện thoại không hợp lệ');
 
     if (errors.length > 0) {
       return errorResponse(res, 'Dữ liệu không hợp lệ', 400, errors);
@@ -42,15 +41,12 @@ const register = async (req, res, next) => {
       return errorResponse(res, 'Email này đã được sử dụng', 409);
     }
 
-    // --- Hash password ---
-    const hashedPassword = await hashPassword(password);
-
-    // --- Tạo user mới ---
+    // --- Tạo user mới (không dùng password) ---
     const result = await query(
       `INSERT INTO users (full_name, email, password_hash, phone, role)
-       VALUES ($1, $2, $3, $4, 'customer')
+       VALUES ($1, $2, 'NO_PASSWORD', $3, 'customer')
        RETURNING id, full_name, email, phone, role, created_at`,
-      [full_name.trim(), email.toLowerCase(), hashedPassword, phone || null]
+      [full_name.trim(), email.toLowerCase(), phone]
     );
 
     const newUser = result.rows[0];
@@ -91,23 +87,47 @@ const register = async (req, res, next) => {
 // ============================================================
 const login = async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, phone } = req.body;
 
     // --- Validate input ---
-    if (!email || !password) {
-      return errorResponse(res, 'Vui lòng nhập email và mật khẩu', 400);
+    if (!email || !phone) {
+      return errorResponse(res, 'Vui lòng nhập email và số điện thoại', 400);
     }
 
     // --- Tìm user trong DB ---
     const result = await query(
-      `SELECT id, full_name, email, phone, password_hash, role, is_active
+      `SELECT id, full_name, email, phone, role, is_active
        FROM users WHERE email = $1`,
       [email.toLowerCase()]
     );
 
     if (result.rows.length === 0) {
-      // Dùng thông báo chung để tránh lộ thông tin
-      return errorResponse(res, 'Email hoặc mật khẩu không đúng', 401);
+      // Tự động đăng ký nếu email chưa tồn tại
+      const newResult = await query(
+        `INSERT INTO users (full_name, email, password_hash, phone, role)
+         VALUES ($1, $2, 'NO_PASSWORD', $3, 'customer')
+         RETURNING id, full_name, email, phone, role, created_at`,
+        [email.split('@')[0], email.toLowerCase(), phone]
+      );
+      
+      const newUser = newResult.rows[0];
+      const token = signToken({
+        id:    newUser.id,
+        email: newUser.email,
+        role:  newUser.role,
+      });
+
+      console.log(`✅ [Auth] Auto Đăng ký & Đăng nhập: ${newUser.email}`);
+      return successResponse(res, {
+        token,
+        user: {
+          id:        newUser.id,
+          full_name: newUser.full_name,
+          email:     newUser.email,
+          phone:     newUser.phone,
+          role:      newUser.role,
+        },
+      }, 'Đăng nhập thành công');
     }
 
     const user = result.rows[0];
@@ -117,10 +137,9 @@ const login = async (req, res, next) => {
       return errorResponse(res, 'Tài khoản của bạn đã bị vô hiệu hoá. Vui lòng liên hệ hỗ trợ.', 403);
     }
 
-    // --- So sánh password ---
-    const isMatch = await comparePassword(password, user.password_hash);
-    if (!isMatch) {
-      return errorResponse(res, 'Email hoặc mật khẩu không đúng', 401);
+    // --- Kiểm tra số điện thoại (đóng vai trò như password) ---
+    if (user.phone !== phone) {
+      return errorResponse(res, 'Email hoặc số điện thoại không khớp', 401);
     }
 
     // --- Sinh JWT ---
@@ -141,7 +160,7 @@ const login = async (req, res, next) => {
         phone:     user.phone,
         role:      user.role,
       },
-    });
+    }, 'Đăng nhập thành công');
   } catch (err) {
     console.error('❌ [Auth] Lỗi đăng nhập:', err);
     next(err);
@@ -172,3 +191,4 @@ const getMe = async (req, res, next) => {
 };
 
 module.exports = { register, login, getMe };
+

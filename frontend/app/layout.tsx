@@ -8,12 +8,12 @@ const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'VTicket — Mua vé. Không rắc rối.',
-  description: 'Đặt vé concert, festival, thể thao và hội nghị với thanh toán QR tức thì. Nền tảng vé sự kiện #1 Việt Nam.',
-  keywords: ['vé concert', 'mua vé online', 'vietqr', 'vé sự kiện', 'ticket'],
+  title: 'GheVaiCut — Câu lạc bộ Guitar Bách Khoa',
+  description: 'Trang đặt vé chính thức cho các sự kiện và show thường niên của Câu lạc bộ Âm nhạc GVC - Đại học Bách Khoa Hà Nội.',
+  keywords: ['gvc', 'guitar bách khoa', 'vé show gvc', 'mặt nạ', 'show 12'],
   openGraph: {
-    title: 'VTicket — Mua vé. Không rắc rối.',
-    description: 'Đặt vé concert, festival, thể thao với thanh toán QR',
+    title: 'GheVaiCut — Câu lạc bộ Guitar Bách Khoa',
+    description: 'Trang đặt vé chính thức cho các show của GVC',
     type: 'website',
   },
 };

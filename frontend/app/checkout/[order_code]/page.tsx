@@ -10,31 +10,15 @@ import { formatCurrency, formatCountdown, getSecondsRemaining } from '@/lib/util
 import api from '@/lib/axios';
 import { Order } from '@/lib/types';
 
-// Mock order — thay bằng API fetch thật dùng order_code từ URL
-const MOCK_ORDER: Order = {
-  order_id:    'uuid-1234',
-  order_code:  'TICKET-A3K9P2',
-  status:      'PENDING',
-  total_amount: 1600000,
-  expires_at:  new Date(Date.now() + 28 * 60 * 1000).toISOString(), // 28 phút còn lại
-  vietqr_url:  '',
-  event:       { title: 'BLACKPINK WORLD TOUR HANOI', date: '2026-08-15T19:00:00+07:00' },
-  ticket:      { name: 'VIP - Hạng B', quantity: 2, price: 800000 },
-};
-
-const BANK_INFO = {
-  bank:    process.env.NEXT_PUBLIC_BANK_NAME    || 'Techcombank',
-  account: process.env.NEXT_PUBLIC_BANK_ACCOUNT || '19012345678901',
-  name:    process.env.NEXT_PUBLIC_ACCOUNT_NAME || 'CONG TY VTICKET',
-};
-
 export default function CheckoutPage() {
   const params = useParams();
   const router = useRouter();
   const orderCode = params.order_code as string;
 
-  const [order]         = useState<Order>(MOCK_ORDER);
-  const [countdown, setCountdown] = useState(getSecondsRemaining(MOCK_ORDER.expires_at));
+  const [order, setOrder]         = useState<Order | null>(null);
+  const [loading, setLoading]     = useState(true);
+  const [error, setError]         = useState('');
+  const [countdown, setCountdown] = useState(0);
   const [file, setFile]           = useState<File | null>(null);
   const [preview, setPreview]     = useState<string>('');
   const [uploading, setUploading] = useState(false);
@@ -42,9 +26,30 @@ export default function CheckoutPage() {
   const [copied, setCopied]       = useState(false);
   const fileInputRef              = useRef<HTMLInputElement>(null);
 
+  // Fetch order data
+  useEffect(() => {
+    const fetchOrder = async () => {
+      try {
+        const res = await api.get(`/orders/${orderCode}`);
+        if (res.data?.data) {
+          const fetchedOrder = res.data.data;
+          setOrder(fetchedOrder);
+          setCountdown(getSecondsRemaining(fetchedOrder.expires_at));
+        }
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'Không tìm thấy đơn hàng');
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (orderCode) {
+      fetchOrder();
+    }
+  }, [orderCode]);
+
   // Countdown timer
   useEffect(() => {
-    if (countdown <= 0) return;
+    if (countdown <= 0 || !order) return;
     const interval = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) { clearInterval(interval); return 0; }
@@ -52,7 +57,7 @@ export default function CheckoutPage() {
       });
     }, 1000);
     return () => clearInterval(interval);
-  }, [countdown]);
+  }, [countdown, order]);
 
   // Xử lý chọn file
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -134,10 +139,10 @@ export default function CheckoutPage() {
   };
 
   // VietQR URL
-  const vietQRUrl = `https://img.vietqr.io/image/TCB-${BANK_INFO.account}-compact2.jpg?amount=${order.total_amount}&addInfo=${encodeURIComponent(order.order_code)}&accountName=${encodeURIComponent(BANK_INFO.name)}`;
+  const vietQRUrl = order ? `https://img.vietqr.io/image/TCB-19012345678901-compact2.jpg?amount=${order.total_amount}&addInfo=${encodeURIComponent(order.order_code)}&accountName=${encodeURIComponent('HankbocuaGVC')}` : '';
 
   return (
-    <main className="bg-[#050505] min-h-screen pt-24 pb-12">
+    <main className="bg-[#000] min-h-screen pt-24 pb-12 font-sans selection:bg-[#a855f7]/30 selection:text-white">
       <Navbar />
 
       <div className="max-w-5xl mx-auto px-6">
@@ -152,9 +157,21 @@ export default function CheckoutPage() {
           <h1 className="text-3xl font-medium text-white tracking-tight">Thanh toán đơn hàng</h1>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 items-start">
-          {/* Left: Order summary */}
-          <div className="rounded-[2rem] bg-[#111]/80 backdrop-blur-xl border border-white/10 p-8 shadow-2xl">
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <span className="flex items-center gap-2 text-[#888]">
+              <svg className="animate-spin w-5 h-5 text-[#a855f7]" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" /></svg>
+              Đang tải đơn hàng...
+            </span>
+          </div>
+        ) : error || !order ? (
+          <div className="flex justify-center py-20">
+            <p className="text-red-400 font-medium">{error || 'Không tìm thấy đơn hàng'}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 items-start">
+            {/* Left: Order summary */}
+            <div className="rounded-[1rem] bg-[#0a0a0a] border border-[#27272a] p-8 shadow-[0_5px_10px_rgba(0,0,0,0.12)]">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-xl font-medium text-white tracking-tight">Tóm tắt đơn hàng</h2>
               <StatusBadge status={order.status} showDot />
@@ -219,15 +236,15 @@ export default function CheckoutPage() {
           {/* Right: QR + Upload */}
           <div className="space-y-6">
             {/* QR Payment card */}
-            <div className="rounded-[2rem] bg-[#111]/80 backdrop-blur-xl border border-white/10 p-8 shadow-2xl">
+            <div className="rounded-[1rem] bg-[#0a0a0a] border border-[#27272a] p-8 shadow-[0_5px_10px_rgba(0,0,0,0.12)]">
               <h2 className="text-xl font-medium text-white tracking-tight mb-6">Chuyển khoản</h2>
 
               {/* Bank info table */}
               <div className="space-y-4 mb-8">
                 {[
-                  { label: 'Ngân hàng',    value: BANK_INFO.bank },
-                  { label: 'Số tài khoản', value: BANK_INFO.account, mono: true, copy: true },
-                  { label: 'Tên tài khoản', value: BANK_INFO.name },
+                  { label: 'Ngân hàng',    value: 'Techcombank' },
+                  { label: 'Số tài khoản', value: '19012345678901', mono: true, copy: true },
+                  { label: 'Tên tài khoản', value: 'HankbocuaGVC' },
                   { label: 'Số tiền',       value: formatCurrency(order.total_amount), mono: true, accent: true },
                   { label: 'Nội dung',   value: order.order_code, mono: true, copy: true, accent: true },
                 ].map((row) => (
@@ -268,7 +285,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Upload receipt card */}
-            <div className="rounded-[2rem] bg-[#111]/80 backdrop-blur-xl border border-white/10 p-8 shadow-2xl">
+            <div className="rounded-[1rem] bg-[#0a0a0a] border border-[#27272a] p-8 shadow-[0_5px_10px_rgba(0,0,0,0.12)]">
               <h2 className="text-xl font-medium text-white tracking-tight mb-2">Tải lên biên lai</h2>
               <p className="text-sm text-[#888] mb-6">Chụp ảnh màn hình giao dịch thành công để tải lên.</p>
 
@@ -358,6 +375,7 @@ export default function CheckoutPage() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </main>
   );

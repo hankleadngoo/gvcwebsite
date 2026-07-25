@@ -1,13 +1,11 @@
-// src/routes/order.routes.js
-// ============================================================
-// Định nghĩa các route cho luồng đặt vé của khách hàng.
-// ============================================================
-
 const express = require('express');
 const router = express.Router();
 
-const { createOrder, uploadBill } = require('../controllers/order.controller');
+const { createOrder, uploadBill, getOrderByCode } = require('../controllers/order.controller');
 const upload = require('../middlewares/upload.middleware');
+
+// GET /api/orders/:order_code
+router.get('/:order_code', getOrderByCode);
 
 // POST /api/orders
 // → Tạo đơn hàng mới

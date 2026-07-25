@@ -80,7 +80,7 @@ export default function RegisterPage() {
       <div className="relative w-full max-w-md z-10">
         <div className="text-center mb-10">
           <Link href="/" className="inline-block font-bold text-2xl tracking-tight text-white">
-            V<span className="text-[#888]">TICKET</span>
+            <span className="text-[#a855f7]">Ghe</span>VaiCut
           </Link>
         </div>
 

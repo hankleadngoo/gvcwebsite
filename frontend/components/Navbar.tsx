@@ -14,7 +14,7 @@ export default function Navbar() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight text-white">
-          <span className="text-[#3b82f6]">V</span>TICKET
+          <span className="text-[#a855f7]">Ghe</span>VaiCut
         </Link>
 
         {/* Desktop nav */}
@@ -33,7 +33,7 @@ export default function Navbar() {
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#27272a] hover:border-[#3f3f46] transition-all"
               >
-                <div className="w-6 h-6 rounded-full bg-[#3b82f6]/20 flex items-center justify-center text-xs font-bold text-[#3b82f6]">
+                <div className="w-6 h-6 rounded-full bg-[#a855f7]/20 flex items-center justify-center text-xs font-bold text-[#a855f7]">
                   {user.full_name.charAt(0).toUpperCase()}
                 </div>
                 <span className="text-sm text-white max-w-[120px] truncate">{user.full_name}</span>
@@ -71,7 +71,7 @@ export default function Navbar() {
               <Link href="/auth/login" className="px-4 py-2 text-sm font-medium text-[#a1a1aa] hover:text-white rounded-full border border-[#27272a] hover:border-[#3f3f46] transition-all">
                 Đăng nhập
               </Link>
-              <Link href="/auth/register" className="px-4 py-2 text-sm font-semibold text-white bg-[#3b82f6] hover:bg-[#2563eb] rounded-full transition-all active:scale-95">
+              <Link href="/auth/register" className="px-4 py-2 text-sm font-semibold text-white bg-[#a855f7] hover:bg-[#9333ea] rounded-full transition-all active:scale-95">
                 Đăng ký
               </Link>
             </>
@@ -99,7 +99,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link href="/auth/login" className="text-sm text-[#a1a1aa] hover:text-white py-2" onClick={() => setMenuOpen(false)}>Đăng nhập</Link>
-              <Link href="/auth/register" className="text-sm font-semibold text-white bg-[#3b82f6] px-4 py-2 rounded-full text-center" onClick={() => setMenuOpen(false)}>Đăng ký</Link>
+              <Link href="/auth/register" className="text-sm font-semibold text-white bg-[#a855f7] px-4 py-2 rounded-full text-center" onClick={() => setMenuOpen(false)}>Đăng ký</Link>
             </>
           )}
         </div>
