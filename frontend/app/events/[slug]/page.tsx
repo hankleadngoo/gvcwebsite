@@ -34,10 +34,11 @@ Khán giả sẽ được thưởng thức các bài hit nổi tiếng như "Pin
   ],
 };
 
-const USER_ID = '11111111-1111-1111-1111-111111111111'; // Tạm thời hardcode; thay bằng auth context
+import { useAuth } from '@/context/AuthContext';
 
 export default function EventDetailPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const event = MOCK_EVENT;
   const category = getCategoryMeta(event.category);
 
@@ -81,9 +82,15 @@ export default function EventDetailPage() {
     setLoading(true);
     setError('');
 
+    if (!user) {
+      setError('Vui lòng đăng nhập để tiếp tục đặt vé.');
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await api.post('/orders', {
-        user_id:         USER_ID,
+        user_id:         user.id,
         event_id:        event.id,
         ticket_type_id:  firstItem.ticket_type_id,
         ticket_quantity: firstItem.quantity,

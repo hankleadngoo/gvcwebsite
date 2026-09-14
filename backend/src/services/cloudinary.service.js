@@ -23,15 +23,17 @@ const mockUploadToCloudinary = async (fileBuffer, orderId) => {
   // Giả lập độ trễ network khi upload (~500ms)
   await new Promise((resolve) => setTimeout(resolve, 500));
 
-  // Trả về URL giả nhưng có cấu trúc giống Cloudinary thật
-  const fakePublicId = `vticket/proofs/proof_${orderId}_${Date.now()}`;
-  const fakeSecureUrl = `https://res.cloudinary.com/demo/image/upload/${fakePublicId}.jpg`;
+  // Vì chưa có tài khoản Cloudinary thật, ta chuyển ảnh thành dạng Base64
+  // để lưu trực tiếp vào Database và hiển thị được luôn trên Admin!
+  const base64String = fileBuffer.toString('base64');
+  // Mặc định cho là jpeg (với base64 trình duyệt tự nhận dạng được nội dung)
+  const dataUrl = `data:image/jpeg;base64,${base64String}`;
 
-  console.log(`[Cloudinary MOCK] Đã "upload" ảnh cho order ${orderId}:`, fakeSecureUrl);
+  console.log(`[Cloudinary MOCK] Đã "upload" ảnh (Base64) cho order ${orderId}`);
 
   return {
-    secure_url: fakeSecureUrl,
-    public_id: fakePublicId,
+    secure_url: dataUrl,
+    public_id: `proof_${orderId}`,
   };
 };
 

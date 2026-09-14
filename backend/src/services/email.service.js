@@ -1,212 +1,101 @@
-// src/services/email.service.js
-// ============================================================
-// Dịch vụ gửi email dùng Nodemailer.
-//
-// DEVELOPMENT: dùng Ethereal Mail (SMTP test miễn phí, không
-//   cần cấu hình thật) — email xuất hiện tại ethereal.email
-//
-// PRODUCTION: thay bằng Gmail App Password hoặc SendGrid.
-//   Hướng dẫn ở cuối file.
-// ============================================================
-
 const nodemailer = require('nodemailer');
 
-// ============================================================
-// Tạo transporter (kết nối SMTP)
-// ============================================================
-let transporter;
-
-const getTransporter = async () => {
-  if (transporter) return transporter;
-
-  if (process.env.NODE_ENV === 'production') {
-    // --- PRODUCTION: Gmail hoặc SendGrid ---
-    // Gmail App Password:
-    //   SMTP_HOST=smtp.gmail.com  SMTP_PORT=587
-    //   SMTP_USER=your@gmail.com  SMTP_PASS=app_password
-    transporter = nodemailer.createTransport({
-      host:   process.env.SMTP_HOST,
-      port:   parseInt(process.env.SMTP_PORT || '587'),
-      secure: process.env.SMTP_SECURE === 'true',
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
-  } else {
-    // --- DEVELOPMENT: Ethereal Mail (auto-tạo account test) ---
-    const testAccount = await nodemailer.createTestAccount();
-    transporter = nodemailer.createTransport({
-      host:   'smtp.ethereal.email',
-      port:   587,
-      secure: false,
-      auth: {
-        user: testAccount.user,
-        pass: testAccount.pass,
-      },
-    });
-    console.log(`📧 [Email] Ethereal test account: ${testAccount.user}`);
-  }
-
-  return transporter;
-};
-
-// ============================================================
-// TEMPLATES HTML EMAIL
-// ============================================================
-
-/** Template email xác nhận vé thành công */
-const ticketConfirmationTemplate = ({ buyerName, orderCode, eventTitle, eventDate, venueName, ticketName, quantity, totalAmount, tickets }) => `
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Xác nhận vé - ${orderCode}</title>
-</head>
-<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f4f4f5;">
-  <div style="max-width:560px;margin:0 auto;padding:40px 20px;">
-
-    <!-- Header -->
-    <div style="text-align:center;margin-bottom:32px;">
-      <h1 style="font-size:24px;font-weight:700;color:#ffffff;margin:0;">
-        <span style="color:#3b82f6;">V</span>TICKET
-      </h1>
-    </div>
-
-    <!-- Success icon -->
-    <div style="text-align:center;margin-bottom:24px;">
-      <div style="display:inline-block;width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,0.15);border:2px solid rgba(34,197,94,0.3);line-height:64px;font-size:28px;">✅</div>
-    </div>
-
-    <h2 style="text-align:center;font-size:20px;font-weight:700;color:#ffffff;margin:0 0 8px;">Đặt vé thành công!</h2>
-    <p style="text-align:center;color:#a1a1aa;font-size:14px;margin:0 0 32px;">Cảm ơn ${buyerName}! Vé của bạn đã được xác nhận.</p>
-
-    <!-- Order card -->
-    <div style="background:#141419;border:1px solid #27272a;border-radius:16px;padding:24px;margin-bottom:20px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <span style="font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:0.1em;">Mã đơn hàng</span>
-        <span style="font-family:monospace;font-size:16px;font-weight:700;color:#3b82f6;">${orderCode}</span>
-      </div>
-
-      <hr style="border:none;border-top:1px solid #27272a;margin:0 0 16px;"/>
-
-      <table style="width:100%;border-collapse:collapse;">
-        ${[
-          ['Sự kiện', eventTitle],
-          ['Ngày diễn', eventDate],
-          ['Địa điểm', venueName],
-          ['Loại vé', ticketName],
-          ['Số lượng', `${quantity} vé`],
-          ['Tổng tiền', totalAmount],
-        ].map(([label, value]) => `
-          <tr>
-            <td style="padding:8px 0;font-size:13px;color:#52525b;width:40%;">${label}</td>
-            <td style="padding:8px 0;font-size:13px;color:#f4f4f5;text-align:right;font-weight:500;">${value}</td>
-          </tr>
-        `).join('')}
-      </table>
-    </div>
-
-    <!-- Tickets -->
-    <div style="background:#141419;border:1px solid #27272a;border-radius:16px;padding:24px;margin-bottom:24px;">
-      <p style="font-size:12px;font-weight:500;color:#52525b;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 16px;">Mã vé điện tử</p>
-      ${(tickets || []).map((code, i) => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0a0a0f;border-radius:8px;margin-bottom:8px;">
-          <span style="font-size:12px;color:#52525b;">Vé ${i + 1}</span>
-          <span style="font-family:monospace;font-size:13px;font-weight:600;color:#3b82f6;">${code}</span>
-        </div>
-      `).join('')}
-      <p style="font-size:11px;color:#52525b;margin:12px 0 0;">Vui lòng xuất trình mã vé tại cổng vào sự kiện.</p>
-    </div>
-
-    <!-- Footer -->
-    <p style="text-align:center;font-size:12px;color:#52525b;margin:0;">
-      Nếu có thắc mắc, liên hệ <a href="mailto:support@vticket.vn" style="color:#3b82f6;">support@vticket.vn</a>
-    </p>
-  </div>
-</body>
-</html>
-`;
-
-/** Template email từ chối đơn hàng */
-const orderRejectedTemplate = ({ buyerName, orderCode, eventTitle, rejectionReason }) => `
-<!DOCTYPE html>
-<html lang="vi">
-<head><meta charset="UTF-8"/><title>Đơn hàng bị từ chối - ${orderCode}</title></head>
-<body style="margin:0;padding:0;background:#0a0a0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f4f4f5;">
-  <div style="max-width:560px;margin:0 auto;padding:40px 20px;">
-    <div style="text-align:center;margin-bottom:32px;">
-      <h1 style="font-size:24px;font-weight:700;color:#ffffff;margin:0;"><span style="color:#3b82f6;">V</span>TICKET</h1>
-    </div>
-    <div style="text-align:center;margin-bottom:24px;">
-      <div style="display:inline-block;width:64px;height:64px;border-radius:50%;background:rgba(239,68,68,0.15);border:2px solid rgba(239,68,68,0.3);line-height:64px;font-size:28px;">❌</div>
-    </div>
-    <h2 style="text-align:center;font-size:20px;font-weight:700;color:#ffffff;margin:0 0 8px;">Đơn hàng bị từ chối</h2>
-    <p style="text-align:center;color:#a1a1aa;font-size:14px;margin:0 0 32px;">Xin lỗi ${buyerName}, đơn hàng <strong style="color:#3b82f6;font-family:monospace;">${orderCode}</strong> cho sự kiện <strong>${eventTitle}</strong> đã bị từ chối.</p>
-    <div style="background:#141419;border:1px solid #ef4444;border-left:3px solid #ef4444;border-radius:12px;padding:20px;margin-bottom:24px;">
-      <p style="font-size:12px;color:#52525b;text-transform:uppercase;letter-spacing:0.1em;margin:0 0 8px;">Lý do từ chối</p>
-      <p style="font-size:14px;color:#f4f4f5;margin:0;">${rejectionReason}</p>
-    </div>
-    <p style="text-align:center;font-size:13px;color:#a1a1aa;">Bạn có thể <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/checkout/${orderCode}" style="color:#3b82f6;">tải lại biên lai</a> hoặc liên hệ support.</p>
-  </div>
-</body>
-</html>
-`;
-
-// ============================================================
-// HÀM GỬI EMAIL
-// ============================================================
+// Cấu hình tài khoản gửi Email (ưu tiên lấy từ file .env)
+const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.ethereal.email',
+    port: parseInt(process.env.SMTP_PORT) || 587,
+    secure: process.env.SMTP_SECURE === 'true', // true cho port 465, false cho 587
+    auth: {
+        user: process.env.SMTP_USER || 'p2xq5pbjnrq2dly7@ethereal.email',
+        pass: process.env.SMTP_PASS || 'QNmb1ydcdHHvmeABCx'
+    }
+});
 
 /**
- * Gửi email xác nhận vé thành công
+ * Gửi email xác nhận đặt vé cho khán giả
+ * @param {string} toEmail 
+ * @param {object} orderInfo 
  */
-const sendTicketConfirmation = async ({ toEmail, buyerName, orderCode, eventTitle, eventDate, venueName, ticketName, quantity, totalAmount, tickets }) => {
-  try {
-    const smtp = await getTransporter();
-    const info = await smtp.sendMail({
-      from:    `"VTicket 🎫" <noreply@vticket.vn>`,
-      to:      toEmail,
-      subject: `✅ Xác nhận vé - ${orderCode} | ${eventTitle}`,
-      html:    ticketConfirmationTemplate({ buyerName, orderCode, eventTitle, eventDate, venueName, ticketName, quantity, totalAmount, tickets }),
-    });
+const sendAudienceConfirmationEmail = async (toEmail, orderInfo) => {
+    if (!toEmail) return;
 
-    console.log(`📧 [Email] Gửi vé thành công → ${toEmail}`);
+    try {
+        const info = await transporter.sendMail({
+            from: '"Ban Tổ Chức GVC" <no-reply@gvc.com>',
+            to: toEmail,
+            subject: `[GVC] Xác nhận đặt vé thành công - Mã đơn: ${orderInfo.order_code}`,
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+                    <h2 style="color: #1a1a1a;">Xin chào ${orderInfo.guest_name || 'bạn'},</h2>
+                    <p>Cảm ơn bạn đã đặt vé tham gia sự kiện của Câu lạc bộ Guitar Bách Khoa (GVC).</p>
+                    <p>Dưới đây là thông tin đơn đặt vé của bạn:</p>
+                    <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                        <p><strong>Mã đơn hàng:</strong> <span style="color: #e50914; font-size: 1.2em;">${orderInfo.order_code}</span></p>
+                        <p><strong>Sự kiện:</strong> ${orderInfo.event_title || 'Show GVC'}</p>
+                        <p><strong>Thời gian:</strong> ${orderInfo.event_date || 'Đang cập nhật'}</p>
+                        <p><strong>Địa điểm:</strong> ${orderInfo.venue_name || 'Đang cập nhật'}</p>
+                        <p><strong>Số lượng vé:</strong> ${orderInfo.ticket_quantity} vé</p>
+                        <p><strong>Tổng tiền:</strong> ${Number(orderInfo.total_amount).toLocaleString('vi-VN')} VND</p>
+                        <p><strong>Trạng thái:</strong> <span style="color: green; font-weight: bold;">${orderInfo.status === 'PENDING' ? 'Chờ thanh toán' : 'Đã thanh toán thành công'}</span></p>
+                    </div>
+                    
+                    ${orderInfo.ticket_codes && orderInfo.ticket_codes.length > 0 ? `
+                    <div style="margin-top: 20px;">
+                        <h3 style="color: #1a1a1a;">🎫 THÔNG TIN VÉ (MÃ VÉ ĐIỆN TỬ)</h3>
+                        <p>Vui lòng đưa các mã vé này (hoặc mã QR tương ứng) cho Ban tổ chức khi đến sự kiện:</p>
+                        <ul style="list-style-type: none; padding: 0;">
+                            ${orderInfo.ticket_codes.map(code => `
+                                <li style="background: #eef2ff; padding: 10px; margin-bottom: 8px; border-left: 4px solid #4f46e5; font-size: 1.1em; font-weight: bold; letter-spacing: 2px;">
+                                    ${code}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    ` : ''}
 
-    // Trong development: in URL xem email
-    if (process.env.NODE_ENV !== 'production') {
-      console.log(`   📬 Xem email tại: ${nodemailer.getTestMessageUrl(info)}`);
+                    <p>Hẹn gặp lại bạn tại sự kiện!</p>
+                    <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;" />
+                    <p style="font-size: 0.9em; color: #666;">Đây là email tự động, vui lòng không phản hồi.</p>
+                </div>
+            `
+        });
+        console.log(`✉️ [Email Sent to Audience] Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
+    } catch (error) {
+        console.error('❌ [Email Error]', error);
     }
-    return { success: true, messageId: info.messageId };
-  } catch (err) {
-    // Không throw — email lỗi không nên crash luồng chính
-    console.error('❌ [Email] Lỗi gửi email xác nhận:', err.message);
-    return { success: false, error: err.message };
-  }
 };
 
 /**
- * Gửi email thông báo đơn bị từ chối
+ * Gửi email thông báo cho Ban tổ chức khi có người đặt vé mới
+ * @param {object} orderInfo 
  */
-const sendOrderRejected = async ({ toEmail, buyerName, orderCode, eventTitle, rejectionReason }) => {
-  try {
-    const smtp = await getTransporter();
-    const info = await smtp.sendMail({
-      from:    `"VTicket 🎫" <noreply@vticket.vn>`,
-      to:      toEmail,
-      subject: `❌ Đơn hàng bị từ chối - ${orderCode}`,
-      html:    orderRejectedTemplate({ buyerName, orderCode, eventTitle, rejectionReason }),
-    });
-
-    console.log(`📧 [Email] Gửi thông báo từ chối → ${toEmail}`);
-    if (process.env.NODE_ENV !== 'production') {
-      console.log(`   📬 Xem email tại: ${nodemailer.getTestMessageUrl(info)}`);
+const sendOrganizerNotificationEmail = async (orderInfo) => {
+    try {
+        const info = await transporter.sendMail({
+            from: '"Hệ thống GVC" <system@gvc.com>',
+            to: 'admin@gvc.com', // Ban tổ chức
+            subject: `[Thông báo] Có đơn đặt vé mới: ${orderInfo.order_code}`,
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+                    <h2 style="color: #1a1a1a;">Đơn Đặt Vé Mới!</h2>
+                    <p>Hệ thống vừa ghi nhận một đơn đặt vé mới. Vui lòng kiểm tra trên trang quản trị.</p>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Mã đơn:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${orderInfo.order_code}</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Tên Khách:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${orderInfo.guest_name || 'Khách vãng lai'}</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Email/Phone:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${orderInfo.guest_email || ''} / ${orderInfo.guest_phone || ''}</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Số lượng vé:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${orderInfo.ticket_quantity}</td></tr>
+                        <tr><td style="padding: 8px; border: 1px solid #ddd;"><strong>Tổng tiền:</strong></td><td style="padding: 8px; border: 1px solid #ddd;">${orderInfo.total_amount.toLocaleString('vi-VN')} VND</td></tr>
+                    </table>
+                </div>
+            `
+        });
+        console.log(`✉️ [Email Sent to Organizer] Preview URL: ${nodemailer.getTestMessageUrl(info)}`);
+    } catch (error) {
+        console.error('❌ [Email Error]', error);
     }
-    return { success: true };
-  } catch (err) {
-    console.error('❌ [Email] Lỗi gửi email từ chối:', err.message);
-    return { success: false, error: err.message };
-  }
 };
 
-module.exports = { sendTicketConfirmation, sendOrderRejected };
+module.exports = {
+    sendAudienceConfirmationEmail,
+    sendOrganizerNotificationEmail
+};

@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar';
 import StatusBadge from '@/components/StatusBadge';
 import { formatCurrency, formatDateTime } from '@/lib/utils';
 import { Order } from '@/lib/types';
+import api from '@/lib/axios';
 
 // Mock data
 const MOCK_ORDER: Order = {
@@ -30,12 +31,31 @@ const STATUS_STEPS = [
 export default function OrderStatusPage() {
   const params = useParams();
   const orderCode = params.order_code as string;
-  const [order, setOrder] = useState<Order>(MOCK_ORDER);
+  const [order, setOrder] = useState<Order | null>(null);
   const [polling, setPolling] = useState(true);
+  const [error, setError] = useState('');
+
+  // Lần đầu fetch luôn
+  useEffect(() => {
+    const fetchOrder = async () => {
+      try {
+        const res = await api.get(`/orders/${orderCode}`);
+        if (res.data?.data) {
+          setOrder(res.data.data);
+        } else {
+          setError('Không tìm thấy đơn hàng');
+        }
+      } catch (err) {
+        console.error('Lỗi tải đơn hàng:', err);
+        setError('Có lỗi xảy ra khi tải đơn hàng');
+      }
+    };
+    if (orderCode) fetchOrder();
+  }, [orderCode]);
 
   // Poll trạng thái đơn mỗi 15 giây
   useEffect(() => {
-    if (!polling) return;
+    if (!polling || !order) return;
     if (order.status === 'SUCCESS' || order.status === 'FAILED' || order.status === 'CANCELLED') {
       setPolling(false);
       return;
@@ -43,17 +63,33 @@ export default function OrderStatusPage() {
 
     const interval = setInterval(async () => {
       try {
-        // Uncomment khi có API thật:
-        // const res = await api.get(`/orders/${orderCode}/status`);
-        // setOrder(res.data.data);
-        console.log('[Polling] Kiểm tra trạng thái đơn:', orderCode);
+        const res = await api.get(`/orders/${orderCode}`);
+        if (res.data?.data) {
+          setOrder(res.data.data);
+        }
       } catch (err) {
         console.error('[Polling] Lỗi:', err);
       }
     }, 15000);
 
     return () => clearInterval(interval);
-  }, [order.status, polling, orderCode]);
+  }, [order?.status, polling, orderCode]);
+
+  if (error) {
+    return (
+      <main className="bg-[#050505] min-h-screen pt-24 pb-12 flex items-center justify-center">
+        <p className="text-red-400 font-serif tracking-widest uppercase">{error}</p>
+      </main>
+    );
+  }
+
+  if (!order) {
+    return (
+      <main className="bg-[#050505] min-h-screen pt-24 pb-12 flex items-center justify-center">
+        <p className="text-white font-serif tracking-widest animate-pulse">ĐANG TẢI ĐƠN HÀNG...</p>
+      </main>
+    );
+  }
 
   // Tính step hiện tại
   const currentStepIndex = order.status === 'FAILED'
@@ -182,19 +218,7 @@ export default function OrderStatusPage() {
           </div>
         </div>
 
-        {/* Receipt preview */}
-        {order.proof_image_url && (
-          <div className="rounded-[2rem] bg-[#111]/80 backdrop-blur-xl border border-white/10 p-8 shadow-2xl mb-8">
-            <h2 className="text-xl font-medium text-white tracking-tight mb-6">Biên lai tải lên</h2>
-            <div className="rounded-xl overflow-hidden ring-1 ring-white/10 bg-white/5 p-2">
-              <img
-                src={order.proof_image_url}
-                alt="Biên lai chuyển khoản"
-                className="w-full rounded-lg object-contain max-h-80"
-              />
-            </div>
-          </div>
-        )}
+
 
         {/* Actions */}
         <div className="flex flex-col sm:flex-row gap-4 mt-12">

@@ -52,7 +52,7 @@ const ADMIN_ID = 'admin-user-uuid-here';
 type ActiveTab = 'pending' | 'all';
 
 export default function AdminDashboardPage() {
-  const [orders, setOrders]               = useState<AdminOrder[]>(MOCK_ORDERS);
+  const [orders, setOrders]               = useState<AdminOrder[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<AdminOrder | null>(null);
   const [action, setAction]               = useState<'APPROVE' | 'REJECT' | null>(null);
   const [rejectReason, setRejectReason]   = useState('');
@@ -67,11 +67,13 @@ export default function AdminDashboardPage() {
 
   const pendingCount = orders.filter((o) => o.status === 'PENDING_VERIFICATION').length;
 
-  // Fetch orders (replace mock with real API)
+  // Fetch orders
   const fetchOrders = useCallback(async () => {
     try {
-      // const res = await api.get('/admin/orders/pending');
-      // setOrders(res.data.data.orders);
+      const res = await api.get('/admin/orders/pending');
+      if (res.data?.data?.orders) {
+        setOrders(res.data.data.orders);
+      }
     } catch {
       showToast('Lỗi tải danh sách đơn', 'error');
     }
@@ -252,7 +254,9 @@ export default function AdminDashboardPage() {
                       <td className="px-6 py-4">
                         <p className="text-white text-sm font-medium max-w-[180px] truncate">{order.event_title}</p>
                       </td>
-                      <td className="px-6 py-4 font-mono text-sm font-bold text-white text-center">{order.ticket.quantity}</td>
+                      <td className="px-6 py-4 font-mono text-sm font-bold text-white text-center">
+                        {order.items?.reduce((sum, item) => sum + item.quantity, 0) || 0}
+                      </td>
                       <td className="px-6 py-4 font-mono text-sm font-bold text-white">
                         {formatCurrency(order.total_amount)}
                       </td>
@@ -317,8 +321,8 @@ export default function AdminDashboardPage() {
                   <div className="space-y-4">
                     {[
                       { label: 'Sự kiện',  value: selectedOrder.event_title },
-                      { label: 'Loại vé',  value: selectedOrder.ticket.name },
-                      { label: 'Số lượng', value: `${selectedOrder.ticket.quantity} vé`, mono: true },
+                      { label: 'Loại vé',  value: selectedOrder.items?.[0]?.ticket_type_name || 'N/A' },
+                      { label: 'Số lượng', value: `${selectedOrder.items?.reduce((sum, item) => sum + item.quantity, 0) || 0} vé`, mono: true },
                       { label: 'Tổng tiền', value: formatCurrency(selectedOrder.total_amount), accent: true },
                       { label: 'Upload lúc', value: formatDateTime(selectedOrder.proof_uploaded_at) },
                     ].map((row) => (

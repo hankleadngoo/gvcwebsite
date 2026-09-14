@@ -10,19 +10,16 @@ export default function Navbar() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-[#27272a] bg-[#0a0a0f]/90 backdrop-blur-md">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
+    <nav className="fixed top-0 left-0 right-0 z-50 h-14 bg-transparent pointer-events-none">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between pointer-events-auto">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight text-white">
-          <span className="text-[#a855f7]">Ghe</span>VaiCut
+        <Link href="/" className="flex items-center gap-2 font-serif text-lg tracking-[0.3em] text-white/80 hover:text-white uppercase transition-colors">
+          GVC
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav - Hidden for landing page style */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-[#a1a1aa]">
-          <Link href="/events" className="hover:text-white transition-colors">Sự kiện</Link>
-          <Link href="/events?category=concert" className="hover:text-white transition-colors">Concert</Link>
-          <Link href="/events?category=festival" className="hover:text-white transition-colors">Festival</Link>
-          <Link href="/events?category=sports" className="hover:text-white transition-colors">Thể thao</Link>
+          {/* Menu items removed to focus on storytelling flow */}
         </div>
 
         {/* Right actions */}
@@ -31,13 +28,13 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#27272a] hover:border-[#3f3f46] transition-all"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 hover:border-white/30 transition-all bg-black/20"
               >
-                <div className="w-6 h-6 rounded-full bg-[#a855f7]/20 flex items-center justify-center text-xs font-bold text-[#a855f7]">
+                <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-xs font-serif font-bold text-white">
                   {user.full_name.charAt(0).toUpperCase()}
                 </div>
-                <span className="text-sm text-white max-w-[120px] truncate">{user.full_name}</span>
-                <svg className={`w-3.5 h-3.5 text-[#a1a1aa] transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <span className="text-sm font-serif tracking-wider text-white max-w-[120px] truncate">{user.full_name}</span>
+                <svg className={`w-3.5 h-3.5 text-gray-400 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
@@ -67,14 +64,14 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <>
-              <Link href="/auth/login" className="px-4 py-2 text-sm font-medium text-[#a1a1aa] hover:text-white rounded-full border border-[#27272a] hover:border-[#3f3f46] transition-all">
+            <div className="flex items-center gap-3">
+              <Link href="/auth/login" className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors">
                 Đăng nhập
               </Link>
-              <Link href="/auth/register" className="px-4 py-2 text-sm font-semibold text-white bg-[#a855f7] hover:bg-[#9333ea] rounded-full transition-all active:scale-95">
+              <Link href="/auth/register" className="px-4 py-2 rounded-full bg-white text-black text-sm font-medium hover:bg-neutral-200 transition-colors">
                 Đăng ký
               </Link>
-            </>
+            </div>
           )}
         </div>
 
@@ -91,16 +88,8 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden border-t border-[#27272a] bg-[#0a0a0f] px-4 py-4 flex flex-col gap-3">
-          <Link href="/events" className="text-sm text-[#a1a1aa] hover:text-white py-2" onClick={() => setMenuOpen(false)}>Sự kiện</Link>
-          <Link href="/events?category=concert" className="text-sm text-[#a1a1aa] hover:text-white py-2" onClick={() => setMenuOpen(false)}>Concert</Link>
-          <Link href="/events?category=festival" className="text-sm text-[#a1a1aa] hover:text-white py-2" onClick={() => setMenuOpen(false)}>Festival</Link>
-          {user ? (
-            <button onClick={() => { logout(); setMenuOpen(false); }} className="text-sm text-red-400 py-2 text-left">Đăng xuất</button>
-          ) : (
-            <>
-              <Link href="/auth/login" className="text-sm text-[#a1a1aa] hover:text-white py-2" onClick={() => setMenuOpen(false)}>Đăng nhập</Link>
-              <Link href="/auth/register" className="text-sm font-semibold text-white bg-[#a855f7] px-4 py-2 rounded-full text-center" onClick={() => setMenuOpen(false)}>Đăng ký</Link>
-            </>
+          {user && (
+            <button onClick={() => { logout(); setMenuOpen(false); }} className="text-sm text-red-400 py-2 text-left font-serif tracking-wider">Đăng xuất</button>
           )}
         </div>
       )}

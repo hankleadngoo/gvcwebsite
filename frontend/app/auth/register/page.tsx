@@ -13,12 +13,9 @@ export default function RegisterPage() {
     full_name: '',
     email:     '',
     phone:     '',
-    password:  '',
-    confirm:   '',
   });
   const [loading,  setLoading]  = useState(false);
   const [errors,   setErrors]   = useState<Record<string, string>>({});
-  const [showPass, setShowPass] = useState(false);
 
   // Client-side validation trước khi gọi API
   const validate = () => {
@@ -26,8 +23,6 @@ export default function RegisterPage() {
     if (form.full_name.trim().length < 2) newErrors.full_name = 'Họ tên tối thiểu 2 ký tự';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) newErrors.email = 'Email không hợp lệ';
     if (form.phone && !/^(0|\+84)[0-9]{8,9}$/.test(form.phone)) newErrors.phone = 'SĐT không hợp lệ';
-    if (form.password.length < 8) newErrors.password = 'Mật khẩu tối thiểu 8 ký tự';
-    if (form.password !== form.confirm) newErrors.confirm = 'Mật khẩu xác nhận không khớp';
     return newErrors;
   };
 
@@ -42,13 +37,8 @@ export default function RegisterPage() {
     setErrors({});
     setLoading(true);
     try {
-      await register({
-        full_name: form.full_name,
-        email:     form.email,
-        password:  form.password,
-        phone:     form.phone || undefined,
-      });
-      router.push('/events');
+      await register(form.full_name, form.email, form.phone);
+      router.push('/');
     } catch (err: unknown) {
       setErrors({ general: err instanceof Error ? err.message : 'Đăng ký thất bại' });
     } finally {
@@ -61,7 +51,7 @@ export default function RegisterPage() {
       <label htmlFor={key} className="block text-xs font-semibold text-[#888] uppercase tracking-widest mb-2">{label}</label>
       <input
         id={key}
-        type={type === 'password' ? (showPass ? 'text' : 'password') : type}
+        type={type}
         placeholder={placeholder}
         value={form[key]}
         onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.value }))}
@@ -80,7 +70,7 @@ export default function RegisterPage() {
       <div className="relative w-full max-w-md z-10">
         <div className="text-center mb-10">
           <Link href="/" className="inline-block font-bold text-2xl tracking-tight text-white">
-            <span className="text-[#a855f7]">Ghe</span>VaiCut
+            <span className="text-white">GVC</span>
           </Link>
         </div>
 
@@ -91,47 +81,7 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {field('full_name', 'Họ và tên', 'text', 'Nguyễn Văn A')}
             {field('email', 'Email', 'email', 'you@example.com')}
-            {field('phone', 'Số điện thoại (tuỳ chọn)', 'tel', '0901234567')}
-
-            {/* Password với toggle */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label htmlFor="password" className="block text-xs font-semibold text-[#888] uppercase tracking-widest">Mật khẩu</label>
-                <button type="button" onClick={() => setShowPass(!showPass)} className="text-xs text-[#888] hover:text-white transition-colors">
-                  {showPass ? 'Ẩn' : 'Hiện'}
-                </button>
-              </div>
-              <input
-                id="password"
-                type={showPass ? 'text' : 'password'}
-                placeholder="Tối thiểu 8 ký tự"
-                value={form.password}
-                onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
-                className={`w-full rounded-2xl bg-white/5 border text-base text-white placeholder:text-[#555] px-5 py-4 outline-none transition-colors ${errors.password ? 'border-red-500/50' : 'border-white/10 focus:border-white/30'}`}
-              />
-              {/* Strength indicator */}
-              {form.password && (
-                <div className="mt-3 flex gap-1.5">
-                  {[1, 2, 3, 4].map((level) => {
-                    const strength =
-                      (form.password.length >= 8 ? 1 : 0) +
-                      (/[A-Z]/.test(form.password) ? 1 : 0) +
-                      (/[0-9]/.test(form.password) ? 1 : 0) +
-                      (/[^a-zA-Z0-9]/.test(form.password) ? 1 : 0);
-                    return (
-                      <div key={level} className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                        strength >= level
-                          ? strength <= 1 ? 'bg-red-500' : strength <= 2 ? 'bg-amber-500' : strength <= 3 ? 'bg-blue-500' : 'bg-emerald-500'
-                          : 'bg-white/10'
-                      }`} />
-                    );
-                  })}
-                </div>
-              )}
-              {errors.password && <p className="text-xs text-red-400 mt-2">{errors.password}</p>}
-            </div>
-
-            {field('confirm', 'Xác nhận mật khẩu', 'password', '••••••••')}
+            {field('phone', 'Số điện thoại', 'tel', '0901234567')}
 
             {/* General error */}
             {errors.general && (

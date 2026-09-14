@@ -40,29 +40,25 @@ const getPendingOrders = async (req, res, next) => {
     // Query chính: JOIN nhiều bảng để lấy đủ thông tin cho Admin
     const ordersResult = await query(
       `SELECT
-         -- Thông tin đơn hàng
          o.id              AS order_id,
          o.order_code,
          o.status,
          o.total_amount,
-         o.proof_image_url,           -- ← URL ảnh biên lai Admin cần xem
+         o.proof_image_url,
          o.proof_uploaded_at,
          o.expires_at,
          o.created_at,
 
-         -- Thông tin người mua
          u.id              AS user_id,
          u.full_name       AS buyer_name,
          u.email           AS buyer_email,
          u.phone           AS buyer_phone,
 
-         -- Thông tin sự kiện
          e.id              AS event_id,
          e.title           AS event_title,
          e.event_date,
          e.venue_name,
 
-         -- Chi tiết vé (aggregate từ order_items)
          json_agg(
            json_build_object(
              'ticket_type_name', tt.name,
@@ -73,7 +69,7 @@ const getPendingOrders = async (req, res, next) => {
          ) AS items
 
        FROM orders o
-       JOIN users u         ON u.id = o.user_id
+       JOIN users u          ON u.id = o.user_id
        JOIN events e         ON e.id = o.event_id
        JOIN order_items oi   ON oi.order_id = o.id
        JOIN ticket_types tt  ON tt.id = oi.ticket_type_id
@@ -81,7 +77,7 @@ const getPendingOrders = async (req, res, next) => {
        WHERE o.status = 'PENDING_VERIFICATION'
 
        GROUP BY o.id, u.id, e.id
-       ORDER BY o.proof_uploaded_at ASC  -- Duyệt theo thứ tự FIFO (sớm nhất trước)
+       ORDER BY o.proof_uploaded_at ASC
        LIMIT $1 OFFSET $2`,
       [limit, offset]
     );
@@ -143,17 +139,7 @@ const verifyOrder = async (req, res, next) => {
 
     // --- [B] Lấy thông tin đơn hàng (FOR UPDATE để lock) ---
     const orderResult = await client.query(
-      `SELECT o.*, 
-              json_agg(json_build_object(
-                'item_id',        oi.id,
-                'ticket_type_id', oi.ticket_type_id,
-                'quantity',       oi.quantity
-              )) AS items
-       FROM orders o
-       JOIN order_items oi ON oi.order_id = o.id
-       WHERE o.id = $1
-       GROUP BY o.id
-       FOR UPDATE OF o`,
+      `SELECT * FROM orders WHERE id = $1 FOR UPDATE`,
       [order_id]
     );
 
@@ -163,6 +149,14 @@ const verifyOrder = async (req, res, next) => {
     }
 
     const order = orderResult.rows[0];
+
+    const itemsResult = await client.query(
+      `SELECT id AS item_id, ticket_type_id, quantity FROM order_items WHERE order_id = $1`,
+      [order_id]
+    );
+    order.items = itemsResult.rows;
+
+
 
     // --- [C] Chỉ xử lý đơn đang ở PENDING_VERIFICATION ---
     if (order.status !== 'PENDING_VERIFICATION') {
@@ -182,11 +176,9 @@ const verifyOrder = async (req, res, next) => {
       await client.query(
         `UPDATE orders
          SET status       = 'SUCCESS',
-             reviewed_by  = $1,
-             reviewed_at  = NOW(),
              updated_at   = NOW()
-         WHERE id = $2`,
-        [admin_id, order_id]
+         WHERE id = $1`,
+        [order_id]
       );
 
       // [D2] Trừ vé trong kho (tăng sold_quantity cho mỗi ticket_type)
@@ -212,8 +204,7 @@ const verifyOrder = async (req, res, next) => {
 
         await client.query(
           `UPDATE ticket_types
-           SET sold_quantity = sold_quantity + $1,
-               updated_at   = NOW()
+           SET sold_quantity = sold_quantity + $1
            WHERE id = $2`,
           [item.quantity, item.ticket_type_id]
         );
@@ -234,16 +225,19 @@ const verifyOrder = async (req, res, next) => {
       console.log(`✅ [Admin] DUYỆT đơn ${order.order_code} bởi admin ${admin_id}`);
 
       // --- Gửi email xác nhận vé cho khách ---
-      // Lấy thông tin buyer và ticket codes để gửi kèm
-      const buyerResult = await query(
-        `SELECT u.full_name, u.email,
+      // Lấy thông tin buyer và ticket codes để gửi kèm (hỗ trợ cả guest và user)
+      const buyerResult = await client.query(
+        `SELECT COALESCE(u.full_name, o.guest_name) AS full_name,
+                COALESCE(u.email, o.guest_email) AS email,
+                COALESCE(u.phone, o.guest_phone) AS phone,
                 e.title AS event_title, e.event_date, e.venue_name,
                 (SELECT json_agg(t.ticket_code) FROM tickets t
                  JOIN order_items oi ON oi.id = t.order_item_id
                  WHERE oi.order_id = $1) AS ticket_codes,
-                oi.quantity, tt.name AS ticket_name
+                oi.quantity, tt.name AS ticket_name,
+                o.total_amount
          FROM orders o
-         JOIN users u ON u.id = o.user_id
+         LEFT JOIN users u ON u.id = o.user_id
          JOIN events e ON e.id = o.event_id
          JOIN order_items oi ON oi.order_id = o.id
          JOIN ticket_types tt ON tt.id = oi.ticket_type_id
@@ -254,18 +248,45 @@ const verifyOrder = async (req, res, next) => {
 
       if (buyerResult.rows.length > 0) {
         const b = buyerResult.rows[0];
-        // Gửi email không await (không block response)
-        sendTicketConfirmation({
-          toEmail:     b.email,
-          buyerName:   b.full_name,
-          orderCode:   order.order_code,
-          eventTitle:  b.event_title,
-          eventDate:   new Date(b.event_date).toLocaleString('vi-VN'),
-          venueName:   b.venue_name,
-          ticketName:  b.ticket_name,
-          quantity:    b.quantity,
-          totalAmount: new Intl.NumberFormat('vi-VN').format(order.total_amount) + 'đ',
-          tickets:     b.ticket_codes || [],
+        
+        // --- Lưu thông tin về Google Sheet ---
+        try {
+          const axios = require('axios');
+          const sheetWebhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+          if (sheetWebhook) {
+            axios.post(sheetWebhook, {
+              order_code: order.order_code,
+              full_name: b.full_name || '',
+              email: b.email || '',
+              phone: b.phone || '',
+              ticket_name: b.ticket_name || '',
+              quantity: b.quantity || 0,
+              total_amount: order.total_amount || 0,
+              ticket_codes: (b.ticket_codes || []).join(', '),
+              status: 'SUCCESS',
+              approved_at: new Date().toISOString()
+            }).then(() => console.log(`✅ [Google Sheet] Đã đồng bộ đơn ${order.order_code}`))
+              .catch(e => console.error('❌ [Google Sheet] Lỗi đồng bộ:', e.message));
+          } else {
+            console.log(`⚠️ [Google Sheet] Bỏ qua đồng bộ vì chưa cấu hình GOOGLE_SHEET_WEBHOOK_URL`);
+          }
+        } catch (sheetErr) {
+          console.error('❌ [Google Sheet] Exception:', sheetErr);
+        }
+
+        // --- Gửi email không await (không block response) ---
+        const { sendAudienceConfirmationEmail } = require('../services/email.service');
+        sendAudienceConfirmationEmail(b.email, {
+          order_code: order.order_code,
+          full_name: b.full_name,
+          event_title: b.event_title,
+          event_date: new Date(b.event_date).toLocaleString('vi-VN'),
+          venue_name: b.venue_name,
+          ticket_name: b.ticket_name,
+          ticket_quantity: b.quantity,
+          total_amount: order.total_amount,
+          status: 'SUCCESS',
+          ticket_codes: b.ticket_codes || []
         }).catch(console.error);
       }
 
@@ -273,7 +294,7 @@ const verifyOrder = async (req, res, next) => {
         order_code: order.order_code,
         new_status: 'SUCCESS',
         reviewed_by: admin_id,
-        message: 'Đơn hàng đã được duyệt. Email xác nhận sẽ được gửi cho khách.',
+        message: 'Đơn hàng đã được duyệt, lưu Google Sheet và gửi email cho khách!',
       });
     }
 
@@ -285,12 +306,10 @@ const verifyOrder = async (req, res, next) => {
       await client.query(
         `UPDATE orders
          SET status            = 'FAILED',
-             reviewed_by       = $1,
-             reviewed_at       = NOW(),
-             rejection_reason  = $2,
+             rejection_reason  = $1,
              updated_at        = NOW()
-         WHERE id = $3`,
-        [admin_id, rejection_reason, order_id]
+         WHERE id = $2`,
+        [rejection_reason, order_id]
       );
 
       // Lưu ý: Khi REJECT, sold_quantity KHÔNG bị trừ vì ta chưa tăng nó

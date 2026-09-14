@@ -11,6 +11,7 @@ const { query } = require('../config/database');
 const { uploadToCloudinary } = require('../services/cloudinary.service');
 const { generateOrderCode } = require('../utils/orderCode');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
+const { sendAudienceConfirmationEmail, sendOrganizerNotificationEmail } = require('../services/email.service');
 
 // ============================================================
 // [1] TẠO ĐƠN HÀNG
@@ -20,10 +21,13 @@ const createOrder = async (req, res, next) => {
   const client = await require('../config/database').pool.connect();
 
   try {
-    const { user_id, event_id, ticket_type_id, ticket_quantity, total_price } = req.body;
+    const { user_id, guest_name, guest_phone, guest_email, event_id, ticket_type_id, ticket_quantity, total_price } = req.body;
 
-    if (!user_id || !event_id || !ticket_type_id || !ticket_quantity || !total_price) {
-      return errorResponse(res, 'Thiếu thông tin bắt buộc: user_id, event_id, ticket_type_id, ticket_quantity, total_price', 400);
+    if (!event_id || !ticket_type_id || !ticket_quantity || !total_price) {
+      return errorResponse(res, 'Thiếu thông tin bắt buộc: event_id, ticket_type_id, ticket_quantity, total_price', 400);
+    }
+    if (!user_id && (!guest_name || !guest_phone)) {
+      return errorResponse(res, 'Vui lòng cung cấp Họ tên và Số điện thoại', 400);
     }
     if (ticket_quantity < 1 || ticket_quantity > 10) {
       return errorResponse(res, 'Số lượng vé phải từ 1 đến 10', 400);
@@ -67,10 +71,10 @@ const createOrder = async (req, res, next) => {
 
     const orderResult = await client.query(
       `INSERT INTO orders
-         (order_code, user_id, event_id, subtotal, fee, total_amount, status, expires_at)
-       VALUES ($1, $2, $3, $4, $5, $6, 'PENDING', $7)
+         (order_code, user_id, guest_name, guest_phone, guest_email, event_id, subtotal, fee, total_amount, status, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'PENDING', $10)
        RETURNING *`,
-      [orderCode, user_id, event_id, total_price, 0, total_price, expiresAt]
+      [orderCode, user_id || null, guest_name || null, guest_phone || null, guest_email || null, event_id, total_price, 0, total_price, expiresAt]
     );
 
     const newOrder = orderResult.rows[0];
@@ -85,6 +89,24 @@ const createOrder = async (req, res, next) => {
     await client.query('COMMIT');
 
     console.log(`✅ [Order] Tạo đơn thành công: ${orderCode} | User: ${user_id}`);
+    
+    // Gửi email thông báo cho Khán giả và Ban tổ chức
+    // Gửi email giả lập, link xem trước sẽ hiện trong console của server (task log)
+    const orderInfoToEmail = {
+      order_code: orderCode,
+      ticket_quantity: ticket_quantity,
+      total_amount: total_price,
+      status: 'PENDING',
+      guest_name: guest_name,
+      guest_email: guest_email,
+      guest_phone: guest_phone
+    };
+    
+    if (guest_email || user_id) {
+       // Khách yêu cầu: CHỈ gửi mail khi duyệt thành công, không gửi mail báo "đang chờ thanh toán"
+       // sendAudienceConfirmationEmail(guest_email || 'khachhang@example.com', orderInfoToEmail);
+    }
+    sendOrganizerNotificationEmail(orderInfoToEmail);
 
     return successResponse(
       res,
