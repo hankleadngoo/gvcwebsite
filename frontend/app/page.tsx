@@ -198,7 +198,7 @@ export default function HomePage() {
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-white/5 blur-[80px] rounded-full"></div>
               <div className="relative w-[320px] h-[500px] lg:w-[380px] lg:h-[600px]">
                 <Image 
-                  src="/mask_group.png" 
+                  src="/mask_group_golden.png" 
                   alt="Mask Group" 
                   fill 
                   className="object-contain drop-shadow-[0_0_60px_rgba(255,255,255,0.15)]" 
@@ -346,7 +346,7 @@ export default function HomePage() {
               
               <div className="relative w-[360px] h-[400px] lg:w-[440px] lg:h-[480px] mr-4 md:mr-8 lg:mr-12">
                 <Image 
-                  src="/mask_step3_final.png" 
+                  src="/mask_group_golden.png" 
                   alt="Fragmented Mask" 
                   fill 
                   className="object-contain object-right drop-shadow-[0_0_50px_rgba(255,255,255,0.15)]" 
