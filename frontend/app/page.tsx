@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -15,6 +15,7 @@ export default function HomePage() {
   
   // Trạng thái cho Storytelling Flow (1: Hero, 2: Info, 3: Mask Flip, 4: Tickets)
   const [step, setStep] = useState(1);
+  const formRef = useRef<HTMLDivElement>(null);
 
   // Fetch Event State
   const [event, setEvent] = useState<Event | null>(null);
@@ -149,16 +150,16 @@ export default function HomePage() {
               className="relative z-20 flex flex-col items-center"
             >
               <div className="flex flex-col items-center">
-                <h1 className="font-deco text-6xl md:text-8xl lg:text-[8rem] echo-text tracking-widest text-center leading-[1.1]" data-text="UPON THE">
+                <h1 className="font-deco text-5xl sm:text-6xl md:text-8xl lg:text-[8rem] echo-text tracking-widest text-center leading-[1.1]" data-text="UPON THE">
                   UPON THE
                 </h1>
-                <h1 className="font-deco text-7xl md:text-9xl lg:text-[10rem] echo-text tracking-widest text-center leading-[1.1]" data-text="VISAGES">
+                <h1 className="font-deco text-6xl sm:text-7xl md:text-9xl lg:text-[10rem] echo-text tracking-widest text-center leading-[1.1]" data-text="VISAGES">
                   VISAGES
                 </h1>
               </div>
               <div className="w-full flex justify-end pr-4 md:pr-12 lg:pr-[10%] mt-2">
                 <p 
-                  className="font-deco text-4xl md:text-6xl text-transparent tracking-widest" 
+                  className="font-deco text-3xl sm:text-4xl md:text-6xl text-transparent tracking-widest" 
                   style={{ WebkitTextStroke: '1px rgba(255,255,255,0.7)', textShadow: '2px 2px 0 rgba(255,255,255,0.3)' }}
                 >
                   2026
@@ -453,11 +454,11 @@ export default function HomePage() {
                   </div>
 
                   {/* Summary Panel */}
-                  <div className="w-full md:w-[380px] glass-panel rounded-xl overflow-hidden shrink-0 shadow-2xl">
+                  <div className="w-full md:w-[380px] glass-panel rounded-xl overflow-hidden shrink-0 shadow-2xl md:sticky md:top-24">
                     <div className="p-8 border-b border-white/10 bg-black/40">
                       <h3 className="font-serif text-xl tracking-widest text-white uppercase">Tổng Đơn Hàng</h3>
                     </div>
-                    <div className="p-8">
+                    <div className="p-8" ref={formRef}>
                       {/* Guest Info Form */}
                       <div className="mb-6 space-y-4">
                         <div>
@@ -505,6 +506,22 @@ export default function HomePage() {
                 </div>
               )}
             </div>
+
+            {/* Mobile Floating Bar */}
+            {step === 4 && totalQty > 0 && (
+              <div className="fixed bottom-0 left-0 w-full bg-black/95 backdrop-blur-md border-t border-white/10 p-4 md:hidden z-50 flex items-center justify-between shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+                <div>
+                  <p className="text-[10px] text-gray-400 font-serif uppercase tracking-widest">Tổng cộng ({totalQty} vé)</p>
+                  <p className="text-xl text-white font-serif tracking-widest mt-1">{formatCurrency(totalAmount)}</p>
+                </div>
+                <button
+                  onClick={() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                  className="px-6 py-3 bg-white text-black font-serif uppercase tracking-widest text-xs rounded shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                >
+                  Tiếp Tục
+                </button>
+              </div>
+            )}
 
             <footer className="mt-32 py-12 border-t border-white/10 bg-black/40">
               <div className="w-full max-w-[1040px] mx-auto px-6 flex flex-col items-center justify-center gap-6">

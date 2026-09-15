@@ -284,9 +284,9 @@ export default function CheckoutPage() {
                   onDrop={handleDrop}
                   onDragOver={(e) => e.preventDefault()}
                   onClick={() => fileInputRef.current?.click()}
-                  className={`relative rounded border border-dashed cursor-pointer transition-all duration-300 ${
-                    file ? 'border-white/40 bg-white/5' : 'border-white/20 hover:border-white/40 bg-black/20'
-                  } p-8 text-center mb-6 group`}
+                  className={`relative rounded-lg border-2 border-dashed cursor-pointer transition-all duration-300 ${
+                    file ? 'border-white/50 bg-white/10' : 'border-white/20 hover:border-white/50 bg-black/30'
+                  } p-10 text-center mb-6 group overflow-hidden`}
                 >
                   <input
                     ref={fileInputRef}
@@ -298,28 +298,21 @@ export default function CheckoutPage() {
                   />
 
                   {preview ? (
-                    <div className="flex flex-col items-center gap-3">
-                      <img src={preview} alt="Preview" className="max-h-32 rounded object-contain border border-white/20 shadow-lg" />
-                      <p className="text-sm font-serif text-white">{file?.name}</p>
-                    </div>
-                  ) : file ? (
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center mb-2">
-                        <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                        </svg>
+                    <div className="space-y-4">
+                      <div className="relative w-full h-40 rounded overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)] border border-white/20">
+                        <Image src={preview} alt="Receipt preview" fill className="object-contain" />
                       </div>
-                      <p className="text-sm font-serif text-white">{file.name}</p>
+                      <p className="text-sm font-serif text-white tracking-wider truncate">{file?.name}</p>
+                      <p className="text-xs text-gray-400 uppercase tracking-widest hover:text-white transition-colors">Nhấn để tải ảnh khác</p>
                     </div>
                   ) : (
-                    <div className="flex flex-col items-center gap-4 py-4">
-                      <div className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
-                        <svg className="w-6 h-6 text-gray-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                        </svg>
-                      </div>
+                    <div className="flex flex-col items-center justify-center space-y-4 opacity-70 group-hover:opacity-100 transition-opacity py-4">
+                      <svg className="w-12 h-12 text-white/70" fill="none" stroke="currentColor" strokeWidth={1} viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+                      </svg>
                       <div>
-                        <p className="text-sm font-serif tracking-wider text-white">Click hoặc kéo thả ảnh</p>
+                        <p className="text-white font-serif tracking-widest text-sm mb-1">Click hoặc kéo thả ảnh biên lai vào đây</p>
+                        <p className="text-xs text-gray-400 font-light tracking-wider">JPG, PNG (Max 5MB)</p>
                       </div>
                     </div>
                   )}
