@@ -88,11 +88,11 @@ body {
 
 /* Glassmorphism Panel */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
 }
 
 /* Custom Scrollbar for Timeline */
@@ -124,11 +124,11 @@ body {
 
 .starry-bg {
   background-color: #1a0101;
-  background-image: url('/bg_red_people.png'), radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.05) 1px, transparent 1px);
-  background-position: bottom center, 0 0;
-  background-size: 100% auto, 100px 100px;
-  background-repeat: no-repeat, repeat;
-  background-attachment: fixed, fixed;
+  background-image: linear-gradient(to bottom, rgba(15, 0, 0, 0.4), rgba(15, 0, 0, 0.9)), url('/bg_red_people.png'), radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.05) 1px, transparent 1px);
+  background-position: center, bottom center, 0 0;
+  background-size: cover, 100% auto, 100px 100px;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, fixed;
 }
 
 /* Custom scrollbar */
