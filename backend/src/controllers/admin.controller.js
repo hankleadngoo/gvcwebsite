@@ -50,9 +50,9 @@ const getPendingOrders = async (req, res, next) => {
          o.created_at,
 
          u.id              AS user_id,
-         u.full_name       AS buyer_name,
-         u.email           AS buyer_email,
-         u.phone           AS buyer_phone,
+         COALESCE(u.full_name, o.guest_name) AS buyer_name,
+         COALESCE(u.email, o.guest_email)    AS buyer_email,
+         COALESCE(u.phone, o.guest_phone)    AS buyer_phone,
 
          e.id              AS event_id,
          e.title           AS event_title,
@@ -69,7 +69,7 @@ const getPendingOrders = async (req, res, next) => {
          ) AS items
 
        FROM orders o
-       JOIN users u          ON u.id = o.user_id
+       LEFT JOIN users u     ON u.id = o.user_id
        JOIN events e         ON e.id = o.event_id
        JOIN order_items oi   ON oi.order_id = o.id
        JOIN ticket_types tt  ON tt.id = oi.ticket_type_id
@@ -377,9 +377,9 @@ const getOrderDetail = async (req, res, next) => {
     const result = await query(
       `SELECT
          o.*,
-         u.full_name  AS buyer_name,
-         u.email      AS buyer_email,
-         u.phone      AS buyer_phone,
+         COALESCE(u.full_name, o.guest_name) AS buyer_name,
+         COALESCE(u.email, o.guest_email)    AS buyer_email,
+         COALESCE(u.phone, o.guest_phone)    AS buyer_phone,
          e.title      AS event_title,
          e.event_date,
          e.venue_name,
@@ -391,7 +391,7 @@ const getOrderDetail = async (req, res, next) => {
            )
          ) AS items
        FROM orders o
-       JOIN users u         ON u.id = o.user_id
+       LEFT JOIN users u     ON u.id = o.user_id
        JOIN events e         ON e.id = o.event_id
        JOIN order_items oi   ON oi.order_id = o.id
        JOIN ticket_types tt  ON tt.id = oi.ticket_type_id
