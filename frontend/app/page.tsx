@@ -167,8 +167,6 @@ export default function HomePage() {
               </div>
             </motion.div>
             
-            <div className="page-curl"></div>
-            
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: [0, 1, 0] }}
