@@ -110,6 +110,7 @@ export default function CheckoutPage() {
       const formData = new FormData();
       formData.append('bill_image', file);
 
+      if (!order) return;
       await api.post(`/orders/${order.order_id}/upload-bill`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
