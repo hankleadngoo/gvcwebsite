@@ -23,9 +23,9 @@ const app = express();
 // MIDDLEWARES TOÀN CỤC
 // ============================================================
 
-// CORS: Cho phép Frontend (Next.js chạy ở port khác) gọi API
+// CORS: Cho phép Frontend (Next.js chạy ở domain khác) gọi API
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  origin: '*', // Cho phép mọi domain kết nối để không bị lỗi Network Error trên Vercel
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
