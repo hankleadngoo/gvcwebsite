@@ -124,9 +124,9 @@ body {
 
 .starry-bg {
   background-color: #8b0000;
-  background-image: linear-gradient(to bottom, rgba(150, 0, 0, 0.1), rgba(50, 0, 0, 0.6)), url('/bg_red_people_bright.png'), radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-position: center, bottom center, 0 0;
-  background-size: cover, 100% auto, 100px 100px;
+  background-image: linear-gradient(to bottom, rgba(80, 0, 0, 0.4), rgba(40, 0, 0, 0.7)), url('/bg_red_final.png'), radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-position: center, center bottom, 0 0;
+  background-size: cover, cover, 100px 100px;
   background-repeat: no-repeat, no-repeat, repeat;
   background-attachment: fixed, fixed, fixed;
 }
