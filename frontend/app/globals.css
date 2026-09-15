@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base:      #0B1021;
-  --bg-surface:   rgba(17, 24, 39, 0.6);
-  --bg-surface-2: rgba(31, 41, 55, 0.4);
+  --bg-base:      #2a0404;
+  --bg-surface:   rgba(60, 10, 10, 0.6);
+  --bg-surface-2: rgba(80, 15, 15, 0.4);
   --accent:       #E5E7EB;
   --accent-hover: #ffffff;
   --border:       rgba(229, 231, 235, 0.2);
@@ -11,7 +11,6 @@
   --text-secondary: #D1D5DB;
   --text-muted:   #9CA3AF;
 }
-
 
 html {
   scroll-behavior: smooth;
@@ -30,7 +29,7 @@ body {
   font-family: var(--font-cormorant), serif;
 }
 .font-deco {
-  font-family: var(--font-poiret), sans-serif;
+  font-family: var(--font-deco), sans-serif;
 }
 
 /* Echo Text Effect */
@@ -124,11 +123,12 @@ body {
 }
 
 .starry-bg {
-  background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-                    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 100px 100px, 60px 60px, 40px 40px;
-  background-position: 0 0, 30px 30px, 15px 15px;
+  background-color: #1a0101;
+  background-image: url('/bg_red_people.png'), radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.05) 1px, transparent 1px);
+  background-position: bottom center, 0 0;
+  background-size: 100% auto, 100px 100px;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed, fixed;
 }
 
 /* Custom scrollbar */

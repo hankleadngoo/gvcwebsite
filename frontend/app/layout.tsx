@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next';
-import { Inter, Cormorant_Garamond, Poiret_One } from 'next/font/google';
+import { Inter, Cormorant_Garamond, Cinzel_Decorative } from 'next/font/google';
 import { AuthProvider } from '@/context/AuthContext';
 import './globals.css';
 
@@ -10,10 +10,10 @@ const cormorant = Cormorant_Garamond({
   weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin', 'vietnamese'] 
 });
-const poiret = Poiret_One({
-  variable: '--font-poiret',
-  weight: ['400'],
-  subsets: ['latin', 'cyrillic']
+const cinzel = Cinzel_Decorative({
+  variable: '--font-deco',
+  weight: ['400', '700', '900'],
+  subsets: ['latin']
 });
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" className="dark">
-      <body className={`${inter.variable} ${cormorant.variable} ${poiret.variable} antialiased font-sans bg-[#0B1021] min-h-screen selection:bg-white selection:text-[#0B1021] text-[#E5E7EB]`}>
+      <body className={`${inter.variable} ${cormorant.variable} ${cinzel.variable} antialiased font-sans bg-transparent min-h-screen selection:bg-white selection:text-[#0B1021] text-[#E5E7EB]`}>
         <AuthProvider>
           {children}
         </AuthProvider>
