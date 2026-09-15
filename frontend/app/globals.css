@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base:      #3d0404; /* Brighter deep red */
-  --bg-surface:   rgba(80, 15, 15, 0.6);
-  --bg-surface-2: rgba(100, 20, 20, 0.4);
+  --bg-base:      #8b0000; /* Brighter deep red */
+  --bg-surface:   rgba(100, 10, 10, 0.6);
+  --bg-surface-2: rgba(120, 20, 20, 0.4);
   --accent:       #E5E7EB;
   --accent-hover: #ffffff;
-  --border:       rgba(255, 255, 255, 0.15);
+  --border:       rgba(255, 255, 255, 0.2);
   --text-primary: #F3F4F6;
   --text-secondary: #D1D5DB;
   --text-muted:   #9CA3AF;
@@ -123,8 +123,8 @@ body {
 }
 
 .starry-bg {
-  background-color: #3d0404;
-  background-image: linear-gradient(to bottom, rgba(30, 0, 0, 0.1), rgba(30, 0, 0, 0.6)), url('/bg_red_people_bright.png'), radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+  background-color: #8b0000;
+  background-image: linear-gradient(to bottom, rgba(150, 0, 0, 0.1), rgba(50, 0, 0, 0.6)), url('/bg_red_people_bright.png'), radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
   background-position: center, bottom center, 0 0;
   background-size: cover, 100% auto, 100px 100px;
   background-repeat: no-repeat, no-repeat, repeat;
