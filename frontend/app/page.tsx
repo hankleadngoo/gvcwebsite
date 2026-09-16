@@ -195,14 +195,34 @@ export default function HomePage() {
               transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
               className="hidden md:flex w-full md:w-1/2 h-full justify-center items-center relative z-20 pointer-events-none"
             >
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-white/5 blur-[80px] rounded-full"></div>
-              <div className="relative w-[420px] h-[650px] lg:w-[500px] lg:h-[800px] -ml-12">
-                <Image 
-                  src="/mask_group_golden.png" 
-                  alt="Mask Group" 
-                  fill 
-                  className="object-contain drop-shadow-[0_0_60px_rgba(255,255,255,0.15)]" 
-                />
+              <div className="relative w-[450px] h-[650px] lg:w-[520px] lg:h-[750px] -ml-6">
+                {/* Mask 1: Top-left - gold with chain trim */}
+                <div className="absolute top-[5%] left-[2%] w-[240px] h-[180px] lg:w-[280px] lg:h-[210px] -rotate-6">
+                  <Image 
+                    src="/mask1.png" 
+                    alt="Golden Mask 1" 
+                    fill 
+                    className="object-contain drop-shadow-[0_8px_30px_rgba(212,175,55,0.35)]" 
+                  />
+                </div>
+                {/* Mask 2: Middle-right - black & gold */}
+                <div className="absolute top-[32%] right-[0%] w-[230px] h-[170px] lg:w-[270px] lg:h-[200px] rotate-3">
+                  <Image 
+                    src="/mask2.png" 
+                    alt="Golden Mask 2" 
+                    fill 
+                    className="object-contain drop-shadow-[0_8px_30px_rgba(212,175,55,0.35)]" 
+                  />
+                </div>
+                {/* Mask 3: Bottom-center - ornate gold */}
+                <div className="absolute bottom-[10%] left-[8%] w-[280px] h-[210px] lg:w-[330px] lg:h-[250px] rotate-2">
+                  <Image 
+                    src="/mask3.png" 
+                    alt="Golden Mask 3" 
+                    fill 
+                    className="object-contain drop-shadow-[0_8px_30px_rgba(212,175,55,0.35)]" 
+                  />
+                </div>
               </div>
             </motion.div>
 
