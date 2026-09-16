@@ -37,13 +37,12 @@ async function initDB() {
 
     const eventId = eventRes.rows[0].id;
 
-    // Thêm các loại vé
+    // Thêm các combo vé
     await pool.query(`
       INSERT INTO ticket_types (id, event_id, name, description, price, total_quantity, max_per_order)
       VALUES 
-        ('tt-thuong', $1, 'Thuong', 'Ve Thuong', 45000, 500, 10),
-        ('tt-cao', $1, 'Cao', 'Ve Cao', 70000, 300, 10),
-        ('tt-vip', $1, 'VIP', 'Ve VIP', 100000, 100, 10)
+        ('tt-combo1', $1, 'Combo 1', 'Móc khoá + Quạt + Sổ tay (Early Bird: 16-19/10)', 88000, 500, 10),
+        ('tt-combo2', $1, 'Combo 2', 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Early Bird: 16-19/10)', 119000, 300, 10)
     `, [eventId]);
 
     console.log('Seed success!');

@@ -423,7 +423,7 @@ export default function HomePage() {
           >
             <div className="w-full max-w-[1040px] mx-auto px-6">
               <div className="text-center mb-16">
-                <h2 className="font-serif text-4xl md:text-5xl text-white tracking-widest mb-4 uppercase">Chọn Chỗ Ngồi</h2>
+                <h2 className="font-serif text-4xl md:text-5xl text-white tracking-widest mb-4 uppercase">Combo Giá Vé</h2>
                 <div className="h-px w-24 bg-gradient-to-r from-transparent via-gray-400 to-transparent mx-auto"></div>
               </div>
 
@@ -443,7 +443,7 @@ export default function HomePage() {
                   {/* Ticket List */}
                   <div className="flex-1 w-full glass-panel rounded-xl overflow-hidden shadow-2xl">
                     <div className="p-8 border-b border-white/10 bg-black/40">
-                      <h3 className="font-serif text-2xl tracking-widest text-white uppercase">Hạng Vé</h3>
+                      <h3 className="font-serif text-2xl tracking-widest text-white uppercase">Chọn Combo</h3>
                     </div>
                     
                     <div className="flex flex-col">
