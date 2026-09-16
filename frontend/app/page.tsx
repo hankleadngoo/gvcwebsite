@@ -195,37 +195,18 @@ export default function HomePage() {
               transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
               className="hidden md:flex w-full md:w-1/2 h-full justify-center items-center relative z-20 pointer-events-none"
             >
-              <div className="relative w-full h-full -ml-6">
-                {/* Ambient golden glow behind masks */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[600px] bg-amber-500/8 blur-[120px] rounded-full"></div>
-                
-                {/* Mask 1: Top-left - gold with chain trim */}
-                <div className="absolute top-[8%] left-[0%] w-[340px] h-[260px] lg:w-[400px] lg:h-[300px] -rotate-6 z-10">
-                  <Image 
-                    src="/mask1.png" 
-                    alt="Golden Mask 1" 
-                    fill 
-                    className="object-contain drop-shadow-[0_10px_40px_rgba(212,175,55,0.4)]" 
-                  />
-                </div>
-                {/* Mask 2: Center-right - black & gold */}
-                <div className="absolute top-[30%] right-[-5%] w-[320px] h-[240px] lg:w-[380px] lg:h-[280px] rotate-6 z-20">
-                  <Image 
-                    src="/mask2.png" 
-                    alt="Golden Mask 2" 
-                    fill 
-                    className="object-contain drop-shadow-[0_10px_40px_rgba(212,175,55,0.4)]" 
-                  />
-                </div>
-                {/* Mask 3: Bottom-left - ornate gold (largest, hero piece) */}
-                <div className="absolute bottom-[8%] left-[-5%] w-[380px] h-[290px] lg:w-[450px] lg:h-[340px] rotate-2 z-30">
-                  <Image 
-                    src="/mask3.png" 
-                    alt="Golden Mask 3" 
-                    fill 
-                    className="object-contain drop-shadow-[0_10px_40px_rgba(212,175,55,0.4)]" 
-                  />
-                </div>
+              <div className="relative w-full h-full overflow-hidden rounded-r-2xl">
+                <Image 
+                  src="/masks_crowd.png" 
+                  alt="Emotion Masks" 
+                  fill 
+                  className="object-cover object-center" 
+                  style={{ filter: 'brightness(0.9)' }}
+                />
+                {/* Gradient blend vào nền đỏ bên phải */}
+                <div className="absolute inset-0 bg-gradient-to-l from-[#1a0000] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a0000]/80 via-transparent to-[#1a0000]/40" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1a0000]/60 via-transparent to-transparent" />
               </div>
             </motion.div>
 
