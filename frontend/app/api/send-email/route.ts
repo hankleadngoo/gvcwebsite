@@ -23,22 +23,22 @@ export async function POST(request: Request) {
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
           <h2 style="color: #1a1a1a;">Xin chào ${orderInfo.guest_name || orderInfo.full_name || 'bạn'},</h2>
-          <p>Cảm ơn bạn đã đặt vé tham gia sự kiện của Câu lạc bộ Guitar Bách Khoa (GVC).</p>
-          <p>Dưới đây là thông tin đơn đặt vé của bạn:</p>
+          <p>Cảm ơn bạn đã trở thành một mảnh ghép của “𝑻𝑯𝑬 𝑼𝑷𝑶𝑵 𝑽𝑰𝑺𝑨𝑮𝑬𝑺 𝟐𝟎𝟐𝟔” của Câu lạc bộ Guitar Bách Khoa - GVC</p>
+          <p>Dưới đây là thông tin “combo” chỗ ngồi của bạn:</p>
+          
           <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
-              <p><strong>Mã đơn hàng:</strong> <span style="color: #e50914; font-size: 1.2em;">${orderInfo.order_code}</span></p>
-              <p><strong>Sự kiện:</strong> ${orderInfo.event_title || 'Show GVC'}</p>
-              <p><strong>Thời gian:</strong> ${orderInfo.event_date || 'Đang cập nhật'}</p>
-              <p><strong>Địa điểm:</strong> ${orderInfo.venue_name || 'Đang cập nhật'}</p>
-              <p><strong>Số lượng vé:</strong> ${orderInfo.ticket_quantity} vé</p>
-              <p><strong>Tổng tiền:</strong> ${Number(orderInfo.total_amount).toLocaleString('vi-VN')} VND</p>
+              <p><strong>Mã “combo”:</strong> <span style="color: #e50914; font-size: 1.2em;">${orderInfo.order_code}</span></p>
+              <p><strong>Thời gian:</strong> 18:30 - 30/09/2026</p>
+              <p><strong>Địa điểm:</strong> Trung Tâm Văn Hoá Quận Đống Đa (Dự kiến)</p>
+              <p><strong>Số lượng chỗ ngồi:</strong> ${orderInfo.ticket_quantity}</p>
+              <p><strong>Tổng chi phí:</strong> ${Number(orderInfo.total_amount).toLocaleString('vi-VN')} VND</p>
               <p><strong>Trạng thái:</strong> <span style="color: green; font-weight: bold;">Đã thanh toán thành công</span></p>
           </div>
           
           ${orderInfo.ticket_codes && orderInfo.ticket_codes.length > 0 ? `
           <div style="margin-top: 20px;">
-              <h3 style="color: #1a1a1a;">🎫 THÔNG TIN VÉ (MÃ VÉ ĐIỆN TỬ)</h3>
-              <p>Vui lòng đưa các mã vé này (hoặc mã QR tương ứng) cho Ban tổ chức khi đến sự kiện:</p>
+              <h3 style="color: #1a1a1a;">🎫 Thông tin “combo” (mã điện tử)</h3>
+              <p>Vui lòng đưa các mã này cho Ban tổ chức khi đến sự kiện:</p>
               <ul style="list-style-type: none; padding: 0;">
                   ${orderInfo.ticket_codes.map((code: string) => `
                       <li style="background: #eef2ff; padding: 10px; margin-bottom: 8px; border-left: 4px solid #4f46e5; font-size: 1.1em; font-weight: bold; letter-spacing: 2px;">
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     const info = await transporter.sendMail({
       from: '"Ban Tổ Chức GVC" <no-reply@gvc.com>',
       to: toEmail,
-      subject: `[GVC] Xác nhận đặt vé thành công - Mã đơn: ${orderInfo.order_code}`,
+      subject: `[GVC] Xác nhận đặt combo thành công - Mã đơn: ${orderInfo.order_code}`,
       html: htmlContent
     });
 
