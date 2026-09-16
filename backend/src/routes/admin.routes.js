@@ -34,4 +34,30 @@ router.get('/orders/:order_id', getOrderDetail);
 //   Body: { action: "APPROVE" | "REJECT", rejection_reason?: string, admin_id: string }
 router.post('/orders/:order_id/verify', verifyOrder);
 
+// GET /api/admin/test-email
+router.get('/test-email', async (req, res) => {
+    try {
+        const nodemailer = require('nodemailer');
+        const transporter = nodemailer.createTransport({
+            host: (process.env.SMTP_HOST || 'smtp.ethereal.email').trim(),
+            port: parseInt(process.env.SMTP_PORT) || 587,
+            secure: String(process.env.SMTP_SECURE).trim().toLowerCase() === 'true',
+            auth: {
+                user: (process.env.SMTP_USER || 'p2xq5pbjnrq2dly7@ethereal.email').trim(),
+                pass: (process.env.SMTP_PASS || 'QNmb1ydcdHHvmeABCx').trim()
+            }
+        });
+        
+        const info = await transporter.sendMail({
+            from: '"Test GVC" <no-reply@gvc.com>',
+            to: (process.env.SMTP_USER).trim(),
+            subject: 'Test Email từ Render',
+            text: 'Nếu bạn nhận được email này, SMTP trên Render đã hoạt động tốt!'
+        });
+        res.json({ success: true, message: 'Đã gửi thành công!', messageId: info.messageId });
+    } catch (e) {
+        res.status(500).json({ success: false, message: 'Lỗi gửi mail: ' + e.message, error: e.toString() });
+    }
+});
+
 module.exports = router;

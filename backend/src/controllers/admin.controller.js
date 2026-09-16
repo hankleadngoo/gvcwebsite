@@ -274,20 +274,25 @@ const verifyOrder = async (req, res, next) => {
           console.error('❌ [Google Sheet] Exception:', sheetErr);
         }
 
-        // --- Gửi email không await (không block response) ---
-        const { sendAudienceConfirmationEmail } = require('../services/email.service');
-        sendAudienceConfirmationEmail(b.email, {
-          order_code: order.order_code,
-          full_name: b.full_name,
-          event_title: b.event_title,
-          event_date: new Date(b.event_date).toLocaleString('vi-VN'),
-          venue_name: b.venue_name,
-          ticket_name: b.ticket_name,
-          ticket_quantity: b.quantity,
-          total_amount: order.total_amount,
-          status: 'SUCCESS',
-          ticket_codes: b.ticket_codes || []
-        }).catch(console.error);
+          // --- Gửi email (await để đảm bảo mail đi trước khi kết thúc request) ---
+          const { sendAudienceConfirmationEmail } = require('../services/email.service');
+          try {
+            await sendAudienceConfirmationEmail(b.email, {
+              order_code: order.order_code,
+              full_name: b.full_name,
+              event_title: b.event_title,
+              event_date: new Date(b.event_date).toLocaleString('vi-VN'),
+              venue_name: b.venue_name,
+              ticket_name: b.ticket_name,
+              ticket_quantity: b.quantity,
+              total_amount: order.total_amount,
+              status: 'SUCCESS',
+              ticket_codes: b.ticket_codes || []
+            });
+            console.log(`[Email] Đã gửi mail thành công cho ${b.email}`);
+          } catch (emailErr) {
+            console.error('[Email Error] Lỗi gửi mail:', emailErr);
+          }
       }
 
       return successResponse(res, {
