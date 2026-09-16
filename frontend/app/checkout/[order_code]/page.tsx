@@ -130,7 +130,7 @@ export default function CheckoutPage() {
     });
   };
 
-  const vietQRUrl = order ? `https://img.vietqr.io/image/TCB-19012345678901-compact2.jpg?amount=${order.total_amount}&addInfo=${encodeURIComponent(order.order_code)}&accountName=${encodeURIComponent('HankbocuaGVC')}` : '';
+  const vietQRUrl = order ? `https://img.vietqr.io/image/TCB-19077113376019-compact2.jpg?amount=${order.total_amount}&addInfo=${encodeURIComponent(order.order_code)}&accountName=${encodeURIComponent('DO XUAN THANH')}` : '';
 
   return (
     <main className="starry-bg min-h-screen pt-32 pb-24 text-[#E5E7EB] selection:bg-white/30 selection:text-white">
@@ -187,12 +187,12 @@ export default function CheckoutPage() {
                   <span className="text-white font-serif text-lg text-right max-w-[60%] tracking-wide">{order.event.title}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm pb-4 border-b border-white/5">
-                  <span className="text-gray-400 font-serif tracking-wider">Loại vé</span>
+                  <span className="text-gray-400 font-serif tracking-wider">Loại combo</span>
                   <span className="text-white font-serif text-lg tracking-wide">{order.ticket.name}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm pb-4 border-b border-white/5">
                   <span className="text-gray-400 font-serif tracking-wider">Số lượng</span>
-                  <span className="text-white font-serif text-lg tracking-wide">{order.ticket.quantity} vé</span>
+                  <span className="text-white font-serif text-lg tracking-wide">{order.ticket.quantity} combo</span>
                 </div>
                 <div className="flex justify-between items-center text-sm">
                   <span className="text-gray-400 font-serif tracking-wider">Đơn giá</span>
@@ -234,8 +234,8 @@ export default function CheckoutPage() {
                 <div className="space-y-3 mb-8 text-[#2a2a3e] font-serif">
                   {[
                     { label: 'Ngân hàng',    value: 'Techcombank' },
-                    { label: 'Số tài khoản', value: '19012345678901', copy: true },
-                    { label: 'Tên tài khoản', value: 'HankbocuaGVC' },
+                    { label: 'Số tài khoản', value: '19077113376019', copy: true },
+                    { label: 'Tên tài khoản', value: 'DO XUAN THANH' },
                     { label: 'Số tiền',       value: formatCurrency(order.total_amount) },
                     { label: 'Nội dung',   value: order.order_code, copy: true },
                   ].map((row) => (
