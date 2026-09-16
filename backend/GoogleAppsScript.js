@@ -7,10 +7,10 @@
  *    B1: Tên Khách Hàng
  *    C1: Email
  *    D1: Số điện thoại
- *    E1: Tên vé
+ *    E1: Tên Combo
  *    F1: Số lượng
  *    G1: Tổng tiền
- *    H1: Các mã vé (Ticket Codes)
+ *    H1: Mã Đơn Hàng
  *    I1: Trạng thái
  *    J1: Thời gian duyệt
  * 

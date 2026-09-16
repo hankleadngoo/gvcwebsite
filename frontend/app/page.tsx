@@ -85,7 +85,7 @@ export default function HomePage() {
 
   const handleBooking = async () => {
     if (cartItems.length === 0) {
-      setError('Vui lòng chọn ít nhất 1 loại vé');
+      setError('Vui lòng chọn ít nhất 1 combo');
       return;
     }
     if (!guestName.trim() || !guestPhone.trim()) {
@@ -382,7 +382,7 @@ export default function HomePage() {
                     onClick={nextStep}
                     className="px-10 py-4 border border-white/40 bg-white/10 hover:bg-white/20 text-white font-serif tracking-[0.2em] uppercase transition-all duration-300 rounded shadow-[0_0_20px_rgba(255,255,255,0.1)]"
                   >
-                    Mua Vé Ngay
+                    ĐẶT MUA NGAY
                   </button>
                 </div>
               </div>
@@ -423,7 +423,7 @@ export default function HomePage() {
           >
             <div className="w-full max-w-[1040px] mx-auto px-6">
               <div className="text-center mb-16">
-                <h2 className="font-serif text-4xl md:text-5xl text-white tracking-widest mb-4 uppercase">Combo Giá Vé</h2>
+                <h2 className="font-serif text-4xl md:text-5xl text-white tracking-widest mb-4 uppercase">Combo Sản Phẩm</h2>
                 <div className="h-px w-24 bg-gradient-to-r from-transparent via-gray-400 to-transparent mx-auto"></div>
               </div>
 
@@ -460,9 +460,9 @@ export default function HomePage() {
                               <div className="flex items-center gap-4 mb-2">
                                 <h4 className="font-serif text-2xl text-white tracking-wider">{tt.name}</h4>
                                 {isSoldOut ? (
-                                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-red-400/50 text-red-300">Hết vé</span>
+                                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-red-400/50 text-red-300">Hết hàng</span>
                                 ) : (
-                                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-gray-400/50 text-gray-300">Còn {tt.available_quantity} vé</span>
+                                  <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded border border-gray-400/50 text-gray-300">Còn {tt.available_quantity} combo</span>
                                 )}
                               </div>
                               <p className="text-sm text-gray-400 leading-relaxed font-light">{tt.description}</p>
@@ -520,7 +520,7 @@ export default function HomePage() {
 
                       <div className="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
                         <span className="text-gray-400 font-serif text-lg tracking-wider">Số lượng</span>
-                        <span className="text-white font-serif text-xl">{totalQty} vé</span>
+                        <span className="text-white font-serif text-xl">{totalQty} combo</span>
                       </div>
                       <div className="flex items-end justify-between mb-8 pb-8 border-b border-white/10">
                         <span className="text-gray-300 font-serif text-lg tracking-wider">Tổng cộng</span>
@@ -542,8 +542,11 @@ export default function HomePage() {
                       >
                         {loading ? (
                            <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" /></svg>
-                        ) : 'Xác Nhận Đặt Vé'}
+                        ) : 'Xác Nhận Đặt Hàng'}
                       </button>
+                      <p className="text-center text-xs text-gray-500 mt-4 font-serif italic">
+                        Bằng việc đặt mua, bạn đồng ý với các điều khoản của chúng tôi.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -554,7 +557,7 @@ export default function HomePage() {
             {step === 4 && totalQty > 0 && (
               <div className="fixed bottom-0 left-0 w-full bg-black/95 backdrop-blur-md border-t border-white/10 p-4 md:hidden z-50 flex items-center justify-between shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
                 <div>
-                  <p className="text-[10px] text-gray-400 font-serif uppercase tracking-widest">Tổng cộng ({totalQty} vé)</p>
+                  <p className="text-[10px] text-gray-400 font-serif uppercase tracking-widest">Tổng cộng ({totalQty} combo)</p>
                   <p className="text-xl text-white font-serif tracking-widest mt-1">{formatCurrency(totalAmount)}</p>
                 </div>
                 <button
