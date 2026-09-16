@@ -2,12 +2,12 @@ const nodemailer = require('nodemailer');
 
 // Cấu hình tài khoản gửi Email (ưu tiên lấy từ file .env)
 const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.ethereal.email',
+    host: (process.env.SMTP_HOST || 'smtp.ethereal.email').trim(),
     port: parseInt(process.env.SMTP_PORT) || 587,
-    secure: process.env.SMTP_SECURE === 'true', // true cho port 465, false cho 587
+    secure: String(process.env.SMTP_SECURE).trim().toLowerCase() === 'true', // true cho port 465, false cho 587
     auth: {
-        user: process.env.SMTP_USER || 'p2xq5pbjnrq2dly7@ethereal.email',
-        pass: process.env.SMTP_PASS || 'QNmb1ydcdHHvmeABCx'
+        user: (process.env.SMTP_USER || 'p2xq5pbjnrq2dly7@ethereal.email').trim(),
+        pass: (process.env.SMTP_PASS || 'QNmb1ydcdHHvmeABCx').trim()
     }
 });
 
