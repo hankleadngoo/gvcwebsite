@@ -258,59 +258,108 @@ export default function HomePage() {
             >
               <div className="relative border-l-2 border-white/20 space-y-16 pl-8 lg:pl-12 pb-32 w-full max-w-2xl ml-4 md:ml-12 lg:ml-20">
                 
-                {/* Event 1 */}
+                {/* PHASE I */}
                 <div className="relative">
-                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_3px_rgba(255,255,255,0.8)]"></div>
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-blue-400 shadow-[0_0_15px_3px_rgba(96,165,250,0.8)]"></div>
                   <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
-                    Tiền sự kiện 1: (Tên sự kiện) – Khởi động truyền thông
+                    PHASE I — Lo âu, hoặc không?
                   </h3>
                   <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
-                    Nội dung toàn dự án:
+                    Nhân vật chính là một người thợ làm mặt nạ thủ công cho các đoàn kịch lớn. Dù có tài năng, anh luôn bị ông chủ chèn ép, phủ nhận công sức và đe dọa loại bỏ khỏi nghề. Anh sống trong trạng thái sợ hãi thường trực, luôn phải cúi đầu và chấp nhận.
                   </p>
-                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify">
-                    Dự án bao gồm 05 hoạt động chính, được thiết kế nhằm dẫn dắt khán giả từng bước khám phá concept “Mặt nạ cảm xúc” trước khi bước vào đêm diễn chính.
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Trong khoảng thời gian ấy, anh gặp một cô diễn viên trẻ thường xuyên đến xưởng thử mặt nạ. Cô là người đầu tiên thật sự quan tâm tới những tác phẩm của anh và trở thành tia sáng hiếm hoi trong cuộc sống ngột ngạt ấy.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic">
+                    🎭 Chiếc mặt nạ xanh của sự lo âu xuất hiện lần đầu tiên, âm thầm quan sát và bám theo anh.
                   </p>
                 </div>
 
-                {/* Event 2 */}
+                {/* PHASE II */}
                 <div className="relative">
-                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_3px_rgba(255,255,255,0.8)]"></div>
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-red-500 shadow-[0_0_15px_3px_rgba(239,68,68,0.8)]"></div>
                   <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
-                    Tiền sự kiện 2: (Tên sự kiện) – Trải nghiệm concept
+                    PHASE II — Bốc cháy bên ngực phải
                   </h3>
                   <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
-                    Workshop là nơi người tham gia có thể tự thiết kế chiếc “mặt nạ cảm xúc” đại diện cho bản thân. Mỗi tác phẩm mang theo một cảm xúc, một câu chuyện và một phần con người mà họ thường che giấu trước thế giới xung quanh.
+                    Ông chủ yêu cầu anh sao chép ý tưởng của đối thủ để phục vụ một vở diễn lớn. Đối với anh, đó là sự xúc phạm lớn nhất dành cho nghề nghiệp và lòng tự trọng. Đêm hôm đó, anh nhìn thấy một chiếc mặt nạ đỏ trong gương. Khi đeo nó lên, anh nghe thấy tiếng nói: &ldquo;Mày còn định cúi đầu tới bao giờ?&rdquo;
                   </p>
-                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify">
-                    Một số sản phẩm được tạo ra từ workshop sẽ trở thành chất liệu trưng bày trong đêm diễn chính, góp phần xây dựng không gian nghệ thuật mang tính kết nối giữa khán giả và chương trình.
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Những cảm xúc bị dồn nén suốt nhiều năm bùng nổ. Anh công khai phản kháng ông chủ, từ chối sao chép và rời khỏi đoàn kịch. Lần đầu tiên trong đời, anh cảm thấy tự do.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic">
+                    🎭 Chiếc mặt nạ đỏ trở thành hiện thân của cơn giận và khát khao chống lại mọi áp bức.
                   </p>
                 </div>
 
-                {/* Event 3 */}
+                {/* PHASE III */}
                 <div className="relative">
-                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_3px_rgba(255,255,255,0.8)]"></div>
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-yellow-400 shadow-[0_0_15px_3px_rgba(250,204,21,0.8)]"></div>
                   <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
-                    Tiền sự kiện 3: (Tên sự kiện) – Trải nghiệm concept
+                    PHASE III — Thành phố của niềm vui... hữu hạn?
                   </h3>
                   <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
-                    Chương trình khai thác hình tượng “vẽ mặt” trong nghệ thuật Tuồng như một phương thức biểu đạt cảm xúc và tính cách nhân vật.
+                    Sau khi rời đi, anh mở một xưởng nhỏ của riêng mình. Anh chỉ làm những chiếc mặt nạ mà mình thật sự muốn tạo ra. Cô diễn viên tiếp tục đồng hành và trở thành người mẫu cho nhiều tác phẩm của anh.
                   </p>
-                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify">
-                    Thông qua hoạt động này, concept “Mặt nạ cảm xúc” được kết nối với chất liệu văn hóa truyền thống Việt Nam, góp phần tạo chiều sâu về mặt hình ảnh và ý nghĩa cho toàn bộ dự án.
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Những chiếc mặt nạ mới được đón nhận, tên tuổi anh dần được biết đến. Lần đầu tiên, anh cảm nhận được sự công nhận mà mình luôn khao khát. Tuy nhiên, niềm vui ấy dần biến thành sự lệ thuộc vào lời khen và sự ngưỡng mộ từ người khác.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic">
+                    🎭 Những chiếc mặt nạ rực rỡ xuất hiện ngày càng nhiều, phản ánh cảm giác hưng phấn và thành công.
                   </p>
                 </div>
-                
-                {/* Event 4 */}
+
+                {/* PHASE IV */}
                 <div className="relative">
-                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-white shadow-[0_0_15px_3px_rgba(255,255,255,0.8)]"></div>
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-purple-500 shadow-[0_0_15px_3px_rgba(168,85,247,0.8)]"></div>
                   <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
-                    Tiền sự kiện 4: (Tên sự kiện) – Trải nghiệm concept
+                    PHASE IV — Đằng sau những tấm lưng
                   </h3>
                   <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
-                    Chương trình khai thác hình tượng “vẽ mặt” trong nghệ thuật Tuồng như một phương thức biểu đạt cảm xúc và tính cách nhân vật.
+                    Cô diễn viên ngày càng nổi tiếng và có nhiều cơ hội mới. Cô gặp gỡ nhiều người bạn, nhiều nghệ sĩ và bước vào một thế giới rộng lớn hơn. Trong khi đó, nhân vật chính dần cảm thấy mình bị bỏ lại phía sau.
                   </p>
-                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify">
-                    Thông qua hoạt động này, concept “Mặt nạ cảm xúc” được kết nối với chất liệu văn hóa truyền thống Việt Nam, góp phần tạo chiều sâu về mặt hình ảnh và ý nghĩa cho toàn bộ dự án.
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Từ ngưỡng mộ và yêu thương, cảm xúc của anh dần biến thành sự chiếm hữu. Anh muốn cô chỉ thuộc về thế giới của riêng mình. Cuối cùng, trong một cuộc tranh cãi, anh chủ động cắt đứt mối quan hệ ấy.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic">
+                    🎭 Chiếc mặt nạ tím của sự ghen tị ngày càng lớn lên, che khuất gần như toàn bộ khuôn mặt thật của anh.
+                  </p>
+                </div>
+
+                {/* PHASE V */}
+                <div className="relative">
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-gray-400 shadow-[0_0_15px_3px_rgba(156,163,175,0.8)]"></div>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
+                    PHASE V — Có một ngày chẳng còn tiếng động
+                  </h3>
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Sau khi đánh mất người quan trọng nhất, anh rời khỏi thành phố. Anh mang theo những chiếc mặt nạ cũ trên hành trình vô định. Những thành công trước đây không còn ý nghĩa. Cơn giận đã qua, sự ghen tị cũng tan biến, chỉ còn lại khoảng trống khổng lồ bên trong.
+                  </p>
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Anh sống cùng ký ức, tiếc nuối và cảm giác thất bại. Đây là lần đầu tiên anh phải đối diện với chính mình mà không thể đổ lỗi cho bất kỳ ai khác.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic">
+                    🎭 Những chiếc mặt nạ lần lượt nứt vỡ, để lộ khuôn mặt thật đang kiệt quệ của anh.
+                  </p>
+                </div>
+
+                {/* ENDING */}
+                <div className="relative">
+                  <div className="absolute -left-[41px] lg:-left-[57px] top-1 w-4 h-4 rounded-full bg-white/70 shadow-[0_0_15px_3px_rgba(255,255,255,0.5)]"></div>
+                  <h3 className="font-serif text-2xl md:text-3xl text-white font-bold mb-4 tracking-wider">
+                    ENDING — Tôi và tôi
+                  </h3>
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Trong sự tĩnh lặng, anh nhìn lại toàn bộ hành trình của mình. Anh nhận ra lo âu, giận dữ, hưng phấn, ghen tị hay nỗi buồn đều chưa từng là kẻ thù. Thứ khiến anh đau khổ là việc để một cảm xúc duy nhất điều khiển toàn bộ cuộc sống.
+                  </p>
+                  <p className="font-serif text-gray-300 text-lg leading-relaxed text-justify mb-2">
+                    Anh bắt đầu nhặt lại những mảnh mặt nạ đã vỡ. Từng mảnh đại diện cho một phần cảm xúc của bản thân. Anh ghép chúng lại thành một khuôn mặt hoàn chỉnh. Khi nhìn vào gương lần cuối, anh không còn thấy những chiếc mặt nạ nữa, mà chỉ còn thấy chính mình.
+                  </p>
+                  <p className="font-serif text-gray-400 text-base leading-relaxed text-justify italic mb-6">
+                    🎭 Tất cả những chiếc mặt nạ hòa làm một, tạo nên khuôn mặt hoàn chỉnh của một con người trưởng thành.
+                  </p>
+                  <p className="font-serif text-gray-200 text-xl leading-relaxed text-center italic mb-10 border-t border-b border-white/20 py-6">
+                    &ldquo;Một con người hoàn chỉnh không phải là người chỉ có cảm xúc tích cực, mà là người biết chấp nhận và sống hòa hợp với mọi phần bên trong mình.&rdquo;
                   </p>
                 </div>
 

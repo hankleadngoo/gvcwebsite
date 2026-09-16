@@ -37,7 +37,7 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-10">
           <Link href="/" className="inline-block font-bold text-2xl tracking-tight text-white">
-            <span className="text-[#a855f7]">Ghe</span>VaiCut
+            <span className="text-[#a855f7]">G</span>VC
           </Link>
         </div>
 
