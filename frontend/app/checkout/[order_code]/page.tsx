@@ -93,6 +93,47 @@ export default function CheckoutPage() {
     }
   }, []);
 
+  const compressImage = async (file: File): Promise<Blob | File> => {
+    if (!file.type.startsWith('image/')) return file;
+    
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new window.Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let { width, height } = img;
+          
+          const MAX_DIM = 1200;
+          if (width > height && width > MAX_DIM) {
+            height = Math.round((height * MAX_DIM) / width);
+            width = MAX_DIM;
+          } else if (height > MAX_DIM) {
+            width = Math.round((width * MAX_DIM) / height);
+            height = MAX_DIM;
+          }
+          
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx?.drawImage(img, 0, 0, width, height);
+          
+          canvas.toBlob((blob) => {
+            if (blob) {
+              resolve(new File([blob], file.name, { type: 'image/jpeg', lastModified: Date.now() }));
+            } else {
+              resolve(file);
+            }
+          }, 'image/jpeg', 0.6);
+        };
+        img.onerror = () => resolve(file);
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = () => resolve(file);
+      reader.readAsDataURL(file);
+    });
+  };
+
   const handleSubmit = async () => {
     if (!file) {
       setUploadError('Vui lòng chọn ảnh biên lai trước khi xác nhận');
@@ -107,8 +148,9 @@ export default function CheckoutPage() {
     setUploadError('');
 
     try {
+      const finalFile = await compressImage(file);
       const formData = new FormData();
-      formData.append('bill_image', file);
+      formData.append('bill_image', finalFile);
 
       if (!order) return;
       await api.post(`/orders/${order.order_id}/upload-bill`, formData, {
