@@ -288,7 +288,7 @@ const verifyOrder = async (req, res, next) => {
               total_amount: order.total_amount,
               status: 'SUCCESS',
               ticket_codes: b.ticket_codes || []
-            });
+            }, req.get('origin'));
             console.log(`[Email] Đã gửi mail thành công cho ${b.email}`);
           } catch (emailErr) {
             console.error('[Email Error] Lỗi gửi mail:', emailErr);
