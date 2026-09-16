@@ -344,9 +344,9 @@ export default function HomePage() {
             >
               <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[400px] h-[500px] bg-white/5 blur-[100px] rounded-full"></div>
               
-              <div className="relative w-[450px] h-[550px] lg:w-[550px] lg:h-[650px] mr-10 mr-4 md:mr-8 lg:mr-12">
+              <div className="relative w-[360px] h-[400px] lg:w-[440px] lg:h-[480px] mr-4 md:mr-8 lg:mr-12">
                 <Image 
-                  src="/mask_group_golden.png" 
+                  src="/mask_step3_final.png" 
                   alt="Fragmented Mask" 
                   fill 
                   className="object-contain object-right drop-shadow-[0_0_50px_rgba(255,255,255,0.15)]" 
