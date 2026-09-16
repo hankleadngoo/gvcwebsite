@@ -344,23 +344,13 @@ export default function HomePage() {
             >
               <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[400px] h-[500px] bg-white/5 blur-[100px] rounded-full"></div>
               
-              <div className="relative w-[360px] h-[400px] lg:w-[440px] lg:h-[480px] mr-4 md:mr-8 lg:mr-12">
+              <div className="relative w-[420px] h-[520px] lg:w-[520px] lg:h-[620px] mr-4 md:mr-8 lg:mr-12">
                 <Image 
                   src="/mask_step3_final.png" 
-                  alt="Fragmented Mask" 
+                  alt="Bloody Mask" 
                   fill 
-                  className="object-contain object-right drop-shadow-[0_0_50px_rgba(255,255,255,0.15)]" 
+                  className="object-contain object-right drop-shadow-[0_0_60px_rgba(255,0,0,0.2)]" 
                 />
-                
-                {/* CSS White Triangle overlaying the right side to cover old text and add new text */}
-                <div 
-                  className="absolute right-0 top-1/2 -translate-y-1/2 w-56 h-72 bg-white flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.5)] z-30"
-                  style={{ clipPath: 'polygon(100% 0, 100% 100%, 0 50%)' }}
-                >
-                  <span className="font-serif text-black text-2xl lg:text-3xl font-bold tracking-widest text-center whitespace-pre-wrap ml-12">
-                    2014{'\n'}-{'\n'}2026
-                  </span>
-                </div>
               </div>
             </motion.div>
 
