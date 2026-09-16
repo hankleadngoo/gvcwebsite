@@ -335,22 +335,24 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Phải: Fragmented Mask (Slide from right) */}
+            {/* Phải: Hooded Figure (Slide from right) */}
             <motion.div 
               initial={{ x: '100vw', opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 3, ease: [0.16, 1, 0.3, 1] }} 
-              className="hidden md:flex w-full md:w-5/12 h-full justify-end items-center relative z-20 pointer-events-none"
+              className="hidden md:flex w-full md:w-5/12 h-full items-stretch relative z-20 pointer-events-none"
             >
-              <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[400px] h-[500px] bg-white/5 blur-[100px] rounded-full"></div>
-              
-              <div className="relative w-[400px] h-[600px] lg:w-[500px] lg:h-[700px] mr-4 md:mr-8 lg:mr-12">
+              <div className="relative w-full h-full overflow-hidden rounded-l-2xl">
                 <Image 
-                  src="/hooded_figure.png" 
+                  src="/hooded_figure.jpg" 
                   alt="Hooded Figure" 
                   fill 
-                  className="object-contain object-right drop-shadow-[0_0_60px_rgba(0,0,0,0.5)]" 
+                  className="object-cover object-top" 
+                  style={{ filter: 'brightness(0.85)' }}
                 />
+                {/* Gradient blend vào nền đỏ bên trái */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#1a0000] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a0000]/80 via-transparent to-[#1a0000]/40" />
               </div>
             </motion.div>
 
