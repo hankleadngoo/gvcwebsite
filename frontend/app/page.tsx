@@ -196,7 +196,7 @@ export default function HomePage() {
               className="hidden md:flex w-full md:w-1/2 h-full justify-center items-center relative z-20 pointer-events-none"
             >
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[600px] bg-white/5 blur-[80px] rounded-full"></div>
-              <div className="relative w-[320px] h-[500px] lg:w-[380px] lg:h-[600px]">
+              <div className="relative w-[420px] h-[650px] lg:w-[500px] lg:h-[800px] -ml-12">
                 <Image 
                   src="/mask_group_golden.png" 
                   alt="Mask Group" 
@@ -344,7 +344,7 @@ export default function HomePage() {
             >
               <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[400px] h-[500px] bg-white/5 blur-[100px] rounded-full"></div>
               
-              <div className="relative w-[360px] h-[400px] lg:w-[440px] lg:h-[480px] mr-4 md:mr-8 lg:mr-12">
+              <div className="relative w-[450px] h-[550px] lg:w-[550px] lg:h-[650px] mr-10 mr-4 md:mr-8 lg:mr-12">
                 <Image 
                   src="/mask_group_golden.png" 
                   alt="Fragmented Mask" 
