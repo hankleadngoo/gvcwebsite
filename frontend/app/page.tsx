@@ -344,12 +344,12 @@ export default function HomePage() {
             >
               <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[400px] h-[500px] bg-white/5 blur-[100px] rounded-full"></div>
               
-              <div className="relative w-[420px] h-[520px] lg:w-[520px] lg:h-[620px] mr-4 md:mr-8 lg:mr-12">
+              <div className="relative w-[400px] h-[600px] lg:w-[500px] lg:h-[700px] mr-4 md:mr-8 lg:mr-12">
                 <Image 
-                  src="/mask_step3_final.png" 
-                  alt="Bloody Mask" 
+                  src="/hooded_figure.png" 
+                  alt="Hooded Figure" 
                   fill 
-                  className="object-contain object-right drop-shadow-[0_0_60px_rgba(255,0,0,0.2)]" 
+                  className="object-contain object-right drop-shadow-[0_0_60px_rgba(0,0,0,0.5)]" 
                 />
               </div>
             </motion.div>
