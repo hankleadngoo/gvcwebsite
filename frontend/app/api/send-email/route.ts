@@ -32,6 +32,7 @@ export async function POST(request: Request) {
               <p><strong>Địa điểm:</strong> Trung Tâm Văn Hoá Quận Đống Đa (Dự kiến)</p>
               <p><strong>Số lượng chỗ ngồi:</strong> ${orderInfo.ticket_quantity}</p>
               <p><strong>Tổng chi phí:</strong> ${Number(orderInfo.total_amount).toLocaleString('vi-VN')} VND</p>
+              <p><strong>Dresscode:</strong> Đỏ, đen, trắng, vàng gold</p>
               <p><strong>Trạng thái:</strong> <span style="color: green; font-weight: bold;">Đã thanh toán thành công</span></p>
           </div>
           
