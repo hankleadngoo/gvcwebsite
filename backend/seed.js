@@ -27,7 +27,7 @@ async function initDB() {
         'Truong Dai hoc Bach Khoa Ha Noi',
         'So 1 Dai Co Viet',
         'Ha Noi',
-        '2026-10-31 19:00:00',
+        '2026-09-30 18:30:00+07',
         'https://picsum.photos/seed/gvc-show-12/1400/500',
         'published',
         true

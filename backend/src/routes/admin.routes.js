@@ -76,6 +76,9 @@ router.get('/migrate-combos', async (req, res) => {
         }
         const eventId = eventRes.rows[0].id;
         
+        // Update the event date to correct Vietnam time
+        await pool.query(`UPDATE events SET event_date = '2026-09-30 18:30:00+07' WHERE id = $1`, [eventId]);
+        
         await pool.query(`
             INSERT INTO ticket_types (id, event_id, name, description, price, total_quantity, max_per_order)
             VALUES 
