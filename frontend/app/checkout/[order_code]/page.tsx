@@ -229,6 +229,10 @@ export default function CheckoutPage() {
                   <span className="text-white font-serif text-lg text-right max-w-[60%] tracking-wide">{order.event.title}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm pb-4 border-b border-white/5">
+                  <span className="text-gray-400 font-serif tracking-wider">Dresscode</span>
+                  <span className="text-white font-serif text-lg text-right max-w-[60%] tracking-wide">Đỏ, đen, trắng, vàng gold</span>
+                </div>
+                <div className="flex justify-between items-center text-sm pb-4 border-b border-white/5">
                   <span className="text-gray-400 font-serif tracking-wider">Loại combo</span>
                   <span className="text-white font-serif text-lg tracking-wide">{order.ticket.name}</span>
                 </div>

@@ -203,6 +203,7 @@ export default function OrderStatusPage() {
           <div className="space-y-4">
             {[
               { label: 'Sự kiện',    value: order.event.title },
+              { label: 'Dresscode',  value: 'Đỏ, đen, trắng, vàng gold' },
               { label: 'Ngày diễn', value: '18h30 30/09/2026' },
               { label: 'Loại combo',   value: order.ticket.name },
               { label: 'Số lượng',  value: `${order.ticket.quantity} combo`, mono: true },
