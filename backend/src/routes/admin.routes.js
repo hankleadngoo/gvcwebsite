@@ -79,8 +79,8 @@ router.get('/migrate-combos', async (req, res) => {
         await pool.query(`
             INSERT INTO ticket_types (id, event_id, name, description, price, total_quantity, max_per_order)
             VALUES 
-                ('tt-combo1', $1, 'Silver Mirage', 'Móc khoá + Quạt + Sổ tay (Early Bird: 16-19/10)', 88000, 500, 10),
-                ('tt-combo2', $1, 'Golden Persona', 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Early Bird: 16-19/10)', 119000, 300, 10)
+                ('tt-combo1', $1, 'Silver Mirage', 'Móc khoá + Quạt + Sổ tay (Early Bird: 16 - 19/09)', 88000, 500, 10),
+                ('tt-combo2', $1, 'Golden Persona', 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Early Bird: 16 - 19/09)', 119000, 300, 10)
         `, [eventId]);
         
         res.json({ success: true, message: 'Migration success! New combos created.' });
