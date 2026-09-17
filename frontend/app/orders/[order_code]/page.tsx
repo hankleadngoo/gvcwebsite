@@ -25,7 +25,7 @@ const MOCK_ORDER: Order = {
 const STATUS_STEPS = [
   { key: 'PENDING',              label: 'Tạo đơn',        desc: 'Đơn hàng đã được tạo thành công' },
   { key: 'PENDING_VERIFICATION', label: 'Chờ xác minh',   desc: 'Biên lai đã được gửi, Admin đang xem xét' },
-  { key: 'SUCCESS',              label: 'Hoàn thành',      desc: 'Đơn hàng đã được xác nhận, vé đã gửi email' },
+  { key: 'SUCCESS',              label: 'Hoàn thành',      desc: 'Đơn hàng đã được xác nhận, combo đã gửi email' },
 ];
 
 export default function OrderStatusPage() {
@@ -203,10 +203,10 @@ export default function OrderStatusPage() {
           <div className="space-y-4">
             {[
               { label: 'Sự kiện',    value: order.event.title },
-              { label: 'Ngày diễn', value: formatDateTime(order.event.date) },
-              { label: 'Loại vé',   value: order.ticket.name },
-              { label: 'Số lượng',  value: `${order.ticket.quantity} vé`, mono: true },
-              { label: 'Tổng tiền', value: formatCurrency(order.total_amount), accent: true },
+              { label: 'Ngày diễn', value: '18h30 30/09/2026' },
+              { label: 'Loại combo',   value: order.ticket.name },
+              { label: 'Số lượng',  value: `${order.ticket.quantity} combo`, mono: true },
+              { label: 'Tổng chi phí', value: formatCurrency(order.total_amount), accent: true },
             ].map((row) => (
               <div key={row.label} className="flex justify-between items-center gap-4 pb-4 border-b border-white/5 last:border-0 last:pb-0">
                 <span className="text-xs font-semibold text-[#888] uppercase tracking-widest">{row.label}</span>
