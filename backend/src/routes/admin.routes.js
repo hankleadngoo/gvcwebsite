@@ -82,13 +82,37 @@ router.get('/migrate-combos', async (req, res) => {
         await pool.query(`
             INSERT INTO ticket_types (id, event_id, name, description, price, total_quantity, max_per_order)
             VALUES 
-                ('tt-combo1', $1, 'Silver Mirage', 'Móc khoá + Quạt + Sổ tay (Early Bird: 16 - 19/09)', 88000, 500, 10),
-                ('tt-combo2', $1, 'Golden Persona', 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Early Bird: 16 - 19/09)', 119000, 300, 10)
+                ('tt-combo1', $1, 'Silver Mirage', 'Móc khoá + Quạt + Sổ tay (Late Owl)', 99000, 500, 10),
+                ('tt-combo2', $1, 'Golden Persona', 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Late Owl)', 149000, 300, 10)
         `, [eventId]);
         
         res.json({ success: true, message: 'Migration success! New combos created.' });
     } catch (e) {
         res.status(500).json({ success: false, message: 'Migration error: ' + e.message, error: e.toString() });
+    }
+});
+
+// GET /api/admin/update-late-owl
+// Safe update for prices without deleting existing orders
+router.get('/update-late-owl', async (req, res) => {
+    try {
+        const { pool } = require('../config/database');
+        
+        await pool.query(`
+            UPDATE ticket_types 
+            SET price = 99000, description = 'Móc khoá + Quạt + Sổ tay (Late Owl)' 
+            WHERE id = 'tt-combo1'
+        `);
+        
+        await pool.query(`
+            UPDATE ticket_types 
+            SET price = 149000, description = 'Móc khoá + Quạt + Khăn Bandana + Sổ tay (Late Owl)' 
+            WHERE id = 'tt-combo2'
+        `);
+        
+        res.json({ success: true, message: 'Updated to Late Owl successfully! Prices are now 99k and 149k.' });
+    } catch (e) {
+        res.status(500).json({ success: false, message: 'Update error: ' + e.message, error: e.toString() });
     }
 });
 
