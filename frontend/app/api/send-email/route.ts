@@ -29,7 +29,7 @@ export async function POST(request: Request) {
           <div style="background-color: #f5f5f5; padding: 15px; border-radius: 8px; margin: 20px 0;">
               <p><strong>Mã “combo”:</strong> <span style="color: #e50914; font-size: 1.2em;">${orderInfo.order_code}</span></p>
               <p><strong>Thời gian:</strong> 18:30 - 30/09/2026</p>
-              <p><strong>Địa điểm:</strong> Trung Tâm Văn Hoá Quận Đống Đa (Dự kiến)</p>
+              <p><strong>Địa điểm:</strong> Nhà Văn hoá Đống Đa</p>
               <p><strong>Số lượng chỗ ngồi:</strong> ${orderInfo.ticket_quantity}</p>
               <p><strong>Tổng chi phí:</strong> ${Number(orderInfo.total_amount).toLocaleString('vi-VN')} VND</p>
               <p><strong>Dresscode:</strong> Đỏ, đen, trắng, vàng gold</p>
